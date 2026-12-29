@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>廉政事務所 3.0｜純像素風反貪與防貪教育遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+SC:wght@400&family=Noto+Sans+TC:wght@400;500;700;900&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg-milk-tea: #e6dacb;
+      --bg-milk-tea-deep: #d5c1a8;
+      --card-cream: #faf4ea;
+      --card-warm: #f0e4d2;
+      --ink-dark: #281e18;
+      --ink-muted: #59473b;
+      --walnut: #6d4c41;
+      --walnut-light: #8d6e63;
+      --walnut-dark: #3e2723;
+      --gold-soft: #c4923b;
+      --gold-bg: #f8ebd0;
+      --border-warm: #8c6d56;
+      --success-bg: #e3f0e2;
+      --success-ink: #245226;
+      --warn-bg: #faecd4;
+      --warn-ink: #78480d;
+      --danger-bg: #f7dfdc;
+      --danger-ink: #7a261e;
+      --pixel-font: 'DotGothic16', 'Noto Sans TC', monospace;
+    }
+
+    html[lang="zh-Hans"] {
+      --pixel-font: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    }
+    html[lang="zh-Hans"],
+    html[lang="zh-Hans"] body,
+    html[lang="zh-Hans"] body * {
+      font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif !important;
+      font-weight: 400 !important;
+      font-synthesis: none !important;
+    }
+
+    * { box-sizing: border-box; border-radius: 0 !important; }
+    html { font-size: calc(16px * var(--font-scale)); }
+
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg-milk-tea);
+      background-image:
+        linear-gradient(45deg, rgba(109, 76, 65, 0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(109, 76, 65, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(109, 76, 65, 0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(109, 76, 65, 0.05) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      color: var(--ink-dark);
+      font-family: var(--pixel-font);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.sen-mode {
+      --card-cream: #fdfbf7;
+      --card-warm: #f5efe4;
+      background-image: none;
+      background-color: #efe7da;
+    }
+
+    .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+    .pixel-box { background-color: var(--card-cream); border: 3px solid var(--walnut-dark); box-shadow: 4px 4px 0 var(--walnut-dark), inset 2px 2px 0 rgba(255,255,255,0.65); }
+    .pixel-box-warm { background-color: var(--card-warm); border: 3px solid var(--walnut-dark); box-shadow: 3px 3px 0 var(--walnut-dark); }
+    .pixel-btn { background-color: var(--walnut); color: #faf4ea; border: 3px solid var(--walnut-dark); box-shadow: 3px 3px 0 var(--walnut-dark), inset 2px 2px 0 rgba(255,255,255,0.25); font-family: var(--pixel-font); font-weight: 700; cursor: pointer; }
+    .pixel-btn:hover:not(:disabled) { background-color: #593c33; transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--walnut-dark); }
+    .pixel-btn:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--walnut-dark); }
+    .pixel-btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .pixel-btn-sec { background-color: var(--card-warm); color: var(--ink-dark); border: 3px solid var(--walnut-dark); box-shadow: 3px 3px 0 var(--walnut-dark), inset 2px 2px 0 rgba(255,255,255,0.6); font-family: var(--pixel-font); font-weight: 700; cursor: pointer; }
+    .pixel-btn-sec:hover:not(:disabled) { background-color: #e5d5be; transform: translate(-1px,-1px); }
+    .pixel-btn-sec:disabled { opacity: 0.52; cursor: not-allowed; }
+    .pixel-btn-gold { background-color: var(--gold-soft); color: #24180b; border: 3px solid var(--walnut-dark); box-shadow: 3px 3px 0 var(--walnut-dark), inset 2px 2px 0 rgba(255,255,255,0.45); font-family: var(--pixel-font); font-weight: 900; cursor: pointer; }
+    .pixel-btn-gold:hover:not(:disabled) { background-color: #b07f2b; transform: translate(-1px,-1px); }
+    .pixel-btn-gold:disabled { opacity: 0.52; cursor: not-allowed; }
+    .pixel-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: 0.78rem; font-weight: 700; background-color: var(--gold-bg); color: var(--walnut-dark); border: 2px solid var(--walnut-dark); box-shadow: 2px 2px 0 var(--walnut-dark); }
+    .pixel-header { background: linear-gradient(180deg, #6d4c41 0%, #4e342e 100%); color: #faf4ea; border-bottom: 4px solid var(--walnut-dark); box-shadow: 0 4px 0 rgba(40,30,24,0.25); position: sticky; top: 0; z-index: 40; }
+    .app-shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 16px 14px 56px 14px; }
+    .canvas-frame { position: relative; width: 100%; max-width: 820px; margin: 0 auto; border: 4px solid var(--walnut-dark); box-shadow: 6px 6px 0 var(--walnut-dark); background-color: #362820; overflow: hidden; }
+    #sceneCanvas, #officeCanvas, #introAnimCanvas, #courtAnimCanvas { display: block; width: 100%; height: auto; touch-action: none; }
+    .hidden { display: none !important; }
+
+    #centerBanner { position: fixed; top: 22%; left: 50%; transform: translate(-50%,-50%) scale(0.95); z-index: 95; pointer-events: none; opacity: 0; transition: opacity 0.2s steps(3), transform 0.2s steps(3); max-width: 90vw; }
+    #centerBanner.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(34,24,18,0.68); display: flex; align-items: center; justify-content: center; z-index: 75; padding: 16px; }
+
+    .verdict-overlay { position: fixed; inset: 0; z-index: 110; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 20px; }
+    .verdict-overlay.guilty-bg { background: radial-gradient(circle at center, #3d2420 0%, #170e0c 100%); }
+    .verdict-overlay.acquit-bg { background: radial-gradient(circle at center, #f5ebd8 0%, #cbb497 100%); }
+    .prison-bars { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: space-evenly; align-items: stretch; transform: translateY(-100%); animation: barsSlam 0.55s steps(8) 0.2s forwards; }
+    .prison-bar { width: 18px; background: repeating-linear-gradient(90deg, #1b1d1f 0px, #585f66 6px, #1b1d1f 18px); border-left: 2px solid #090a0b; border-right: 2px solid #090a0b; }
+    @keyframes barsSlam { 0% { transform: translateY(-100%); } 75% { transform: translateY(0); } 88% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
+    .verdict-stamp { position: relative; z-index: 5; padding: 12px 28px; border: 6px solid #b82924; color: #b82924; background: rgba(250,244,234,0.96); font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: 0.16em; box-shadow: 5px 5px 0 #241412; transform: scale(2.2) rotate(-14deg); opacity: 0; animation: stampSlam 0.35s steps(5) 0.85s forwards; }
+    .verdict-stamp.acquit-stamp { border-color: #2b6b3a; color: #2b6b3a; box-shadow: 5px 5px 0 #1e3d25; }
+    @keyframes stampSlam { 0% { transform: scale(2.2) rotate(-14deg); opacity: 0; } 70% { transform: scale(0.95) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+
+    .flex { display: flex; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; } .items-start { align-items: flex-start; } .items-stretch { align-items: stretch; }
+    .justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-5 { gap: 20px; }
+    .grid { display: grid; } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .p-2 { padding: 8px; } .p-2\.5 { padding: 10px; } .p-3 { padding: 12px; } .p-3\.5 { padding: 14px; } .p-4 { padding: 16px; } .p-5 { padding: 20px; } .p-6 { padding: 24px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; } .px-3 { padding-left: 12px; padding-right: 12px; } .px-4 { padding-left: 16px; padding-right: 16px; } .px-5 { padding-left: 20px; padding-right: 20px; } .px-6 { padding-left: 24px; padding-right: 24px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; } .py-1\.5 { padding-top: 6px; padding-bottom: 6px; } .py-2 { padding-top: 8px; padding-bottom: 8px; } .py-2\.5 { padding-top: 10px; padding-bottom: 10px; } .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-5 { margin-top: 20px; }
+    .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-5 { margin-bottom: 20px; }
+    .mx-auto { margin-left: auto; margin-right: auto; } .w-full { width: 100%; } .max-w-md { max-width: 28rem; } .max-w-lg { max-width: 32rem; } .max-w-3xl { max-width: 48rem; } .max-w-4xl { max-width: 56rem; }
+    .text-center { text-align: center; } .text-left { text-align: left; }
+    .text-xs { font-size: 0.78rem; } .text-sm { font-size: 0.9rem; } .text-base { font-size: 1rem; } .text-lg { font-size: 1.15rem; } .text-xl { font-size: 1.35rem; } .text-2xl { font-size: 1.65rem; } .text-3xl { font-size: 2rem; }
+    .font-bold { font-weight: 700; } .font-black { font-weight: 900; } .leading-relaxed { line-height: 1.65; } .shrink-0 { flex-shrink: 0; } .flex-1 { flex: 1 1 0%; }
+    .space-y-2 > * + * { margin-top: 8px; } .space-y-3 > * + * { margin-top: 12px; } .space-y-4 > * + * { margin-top: 16px; }
+    @media (min-width: 768px) {
+      .md-grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+      .md-col-3 { grid-column: span 3 / span 3; } .md-col-4 { grid-column: span 4 / span 4; } .md-col-5 { grid-column: span 5 / span 5; }
+      .md-col-7 { grid-column: span 7 / span 7; } .md-col-8 { grid-column: span 8 / span 8; } .md-col-9 { grid-column: span 9 / span 9; }
+      .md-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    }
+    @media (max-width: 767px) { .md-grid-12, .md-grid-2 { display: flex; flex-direction: column; gap: 16px; } .grid-cols-6, .grid-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="pixel-header w-full">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 10px 14px;" class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3" style="cursor: pointer;" onclick="navigate('home')">
+        <div style="width:42px;height:42px;background:#c4923b;border:3px solid #281e18;box-shadow:2px 2px 0 #281e18;" class="flex items-center justify-center shrink-0">
+          <span class="text-xl font-black" style="color:#281e18;">⚖</span>
+        </div>
+        <div>
+          <div id="navBrandTitle" class="text-lg font-black" style="letter-spacing:0.08em;">廉政事務所 3.0</div>
+          <div id="navBrandSub" class="text-xs" style="color:#e6dacb;">20 大案件・1/2 樓與房間・自訂立繪・語音包</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex items-center gap-1" style="background:rgba(30,20,15,0.35);padding:3px;border:2px solid #281e18;">
+          <button type="button" id="langBtn-zh-Hant" onclick="applyLanguage('zh-Hant')" class="pixel-btn-sec px-2 py-1 text-xs">繁中</button>
+          <button type="button" id="langBtn-zh-Hans" onclick="applyLanguage('zh-Hans')" class="pixel-btn-sec px-2 py-1 text-xs">简中</button>
+          <button type="button" id="langBtn-en" onclick="applyLanguage('en')" class="pixel-btn-sec px-2 py-1 text-xs">EN</button>
+          <button type="button" id="langBtn-pt" onclick="applyLanguage('pt')" class="pixel-btn-sec px-2 py-1 text-xs">PT</button>
+        </div>
+
+        <button type="button" id="topSenBtn" onclick="toggleSenMode()" class="pixel-btn-sec px-2.5 py-1 text-xs"></button>
+
+        <button type="button" onclick="navigate('accounts')" class="pixel-btn-sec px-2.5 py-1 text-xs flex items-center gap-1.5">
+          <canvas id="navAvatarCanvas" width="48" height="48" class="pixelated" style="width:20px;height:20px;"></canvas>
+          <span id="navAccountLabel"></span>
+        </button>
+
+        <span class="pixel-pill">🪙 <span id="navCoins">250</span></span>
+        <span class="pixel-pill" style="background:#e3f0e2;">⭐ <span id="navRep">0</span></span>
+        <span id="navRankBadge" class="pixel-pill" style="background:#faf4ea;"></span>
+
+        <button type="button" onclick="openSettingsModal()" class="pixel-btn px-2.5 py-1 text-xs">
+          ⚙ <span id="navSettingsLabel"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="centerBanner" class="pixel-box px-6 py-4 text-center" style="background:#f8ebd0;border:4px solid #3e2723;box-shadow:6px 6px 0 #3e2723;">
+    <div id="centerBannerText" class="text-lg font-black" style="color:#281e18;"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- 專員檔案與多存檔 -->
+    <section id="view-accounts" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 id="accHeading" class="text-2xl font-black"></h2>
+          <p id="accSub" class="text-sm leading-relaxed" style="color:var(--ink-muted);"></p>
+        </div>
+        <button type="button" onclick="navigate('home')" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="backHome"></button>
+      </div>
+
+      <div class="md-grid-12">
+        <div class="md-col-5 pixel-box p-5 text-center" style="background:#f6efe4;">
+          <div class="text-xs font-bold mb-2" data-i18n="portraitPreview"></div>
+          <div class="mx-auto mb-3 flex items-center justify-center" style="width:164px;height:164px;background:#e6dacb;border:3px solid #3e2723;">
+            <canvas id="profilePortraitCanvas" width="48" height="48" class="pixelated" style="width:148px;height:148px;"></canvas>
+          </div>
+          <div id="profileDisplayName" class="text-lg font-black"></div>
+          <div id="profileDisplayRank" class="pixel-pill mt-2"></div>
+          <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+            <div class="pixel-box-warm p-2">
+              <div class="text-xs" data-i18n="coinsLabel"></div>
+              <div id="profileStatCoins" class="text-base font-black" style="color:#b07f2b;"></div>
+            </div>
+            <div class="pixel-box-warm p-2">
+              <div class="text-xs" data-i18n="repLabel"></div>
+              <div id="profileStatRep" class="text-base font-black" style="color:#245226;"></div>
+            </div>
+            <div class="pixel-box-warm p-2">
+              <div class="text-xs" data-i18n="badgesLabel"></div>
+              <div id="profileStatBadges" class="text-base font-black"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md-col-7 space-y-4">
+          <div class="pixel-box p-5">
+            <h3 class="text-base font-black mb-2" data-i18n="profileFormTitle"></h3>
+            <div class="space-y-3">
+              <div>
+                <label for="profileNameInput" class="block text-xs font-bold mb-1" data-i18n="profileNameLabel"></label>
+                <input id="profileNameInput" type="text" maxlength="16" class="w-full px-3 py-2 text-sm font-bold" style="background:#faf4ea;border:3px solid #3e2723;" />
+              </div>
+              <div>
+                <div class="text-xs font-bold mb-1" data-i18n="genderLabel"></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="profileMaleBtn" onclick="setProfileDraftGender('male')" class="pixel-btn py-2 text-sm" data-i18n="genderMale"></button>
+                  <button type="button" id="profileFemaleBtn" onclick="setProfileDraftGender('female')" class="pixel-btn-sec py-2 text-sm" data-i18n="genderFemale"></button>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="createNewSlotAccount()" class="pixel-btn-sec px-4 py-2 text-xs" data-i18n="btnNewSlot"></button>
+                <button type="button" onclick="saveProfileChanges()" class="pixel-btn-gold px-5 py-2 text-xs" data-i18n="btnSaveProfile"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pixel-box p-5" style="background:#f8efe2;">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-black" data-i18n="customPortraitTitle"></h3>
+              <span id="customPortraitLockBadge" class="pixel-pill"></span>
+            </div>
+            <p class="text-xs mb-3" style="color:var(--ink-muted);" data-i18n="customPortraitDesc"></p>
+            <div class="space-y-3">
+              <div>
+                <div class="text-xs font-bold mb-1" data-i18n="hairLabel"></div>
+                <div class="grid grid-cols-5 gap-1.5" id="hairStyleButtons"></div>
+              </div>
+              <div>
+                <div class="text-xs font-bold mb-1" data-i18n="exprLabel"></div>
+                <div class="grid grid-cols-5 gap-1.5" id="expressionButtons"></div>
+              </div>
+              <div>
+                <div class="text-xs font-bold mb-1" data-i18n="poseLabel"></div>
+                <div class="grid grid-cols-4 gap-1.5" id="poseButtons"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pixel-box p-5">
+            <h3 class="text-base font-black mb-2" data-i18n="slotListTitle"></h3>
+            <div id="slotListContainer" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 首頁 -->
+    <section id="view-home">
+      <div class="pixel-box p-5 mb-5 text-center" style="background:#f8efe2;">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+          <span id="homeBannerTag1" class="pixel-pill"></span>
+          <span id="homeBannerTag2" class="pixel-pill" style="background:#e3f0e2;"></span>
+          <span id="homeSenIndicator" class="pixel-pill hidden" style="background:#d9eef7;" data-i18n="senActiveTag"></span>
+        </div>
+        <h1 id="homeWelcomeTitle" class="text-2xl font-black mb-2"></h1>
+        <p id="homeWelcomeDesc" class="text-sm leading-relaxed mx-auto max-w-3xl" style="color:var(--ink-muted);"></p>
+      </div>
+
+      <div class="md-grid-12 items-stretch">
+        <div class="md-col-7 pixel-box p-5 flex flex-col justify-between gap-3">
+          <div>
+            <h2 id="homeActionCenterTitle" class="text-lg font-black mb-1"></h2>
+            <p id="homeActionCenterDesc" class="text-xs mb-3" style="color:var(--ink-muted);"></p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="navigate('cases')" class="pixel-btn p-3.5 text-left">
+              <div id="btnStartCaseTitle" class="text-sm font-black"></div>
+              <div id="btnStartCaseSub" class="text-xs mt-1" style="color:#f5e6d3;"></div>
+            </button>
+            <button type="button" onclick="navigate('shop')" class="pixel-btn-gold p-3.5 text-left">
+              <div id="btnShopTitle" class="text-sm font-black"></div>
+              <div id="btnShopSub" class="text-xs mt-1"></div>
+            </button>
+            <button type="button" onclick="navigate('office')" class="pixel-btn-sec p-3.5 text-left">
+              <div id="btnOfficeTitle" class="text-sm font-black"></div>
+              <div id="btnOfficeSub" class="text-xs mt-1" style="color:var(--ink-muted);"></div>
+            </button>
+            <button type="button" onclick="navigate('achievements')" class="pixel-btn-sec p-3.5 text-left">
+              <div id="btnAchTitle" class="text-sm font-black"></div>
+              <div id="btnAchSub" class="text-xs mt-1" style="color:var(--ink-muted);"></div>
+            </button>
+          </div>
+          <div class="pixel-box-warm p-3 mt-1">
+            <div class="text-xs font-black mb-1" data-i18n="homeTipTitle"></div>
+            <p id="homePreventionTip" class="text-xs leading-relaxed" style="color:var(--ink-muted);" data-i18n="homeTipDesc"></p>
+          </div>
+        </div>
+
+        <div class="md-col-5 pixel-box p-5 flex flex-col items-center justify-between text-center" style="background:#f6efe4;">
+          <div class="w-full flex items-center justify-between">
+            <span class="pixel-pill" data-i18n="portraitBadge"></span>
+            <span id="homeOutfitLabel" class="text-xs font-bold" style="color:var(--walnut);"></span>
+          </div>
+          <div class="my-2 flex items-center justify-center" style="width:164px;height:164px;background:#e6dacb;border:3px solid #3e2723;">
+            <canvas id="homePortraitCanvas" width="48" height="48" class="pixelated" style="width:148px;height:148px;"></canvas>
+          </div>
+          <div class="w-full">
+            <div id="homePlayerName" class="text-lg font-black"></div>
+            <div id="homeRankTitle" class="text-xs font-bold mt-1" style="color:#b07f2b;"></div>
+            <button type="button" onclick="navigate('accounts')" class="pixel-btn-sec px-3 py-1 text-xs mt-2" data-i18n="goProfileBtn"></button>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <div class="pixel-box-warm p-2">
+                <div id="homeCoinsLabel" class="text-xs"></div>
+                <div class="text-base font-black" style="color:#b07f2b;">🪙 <span id="homeCoins"></span></div>
+              </div>
+              <div class="pixel-box-warm p-2">
+                <div id="homeRepLabel" class="text-xs"></div>
+                <div class="text-base font-black" style="color:#245226;">⭐ <span id="homeRep"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 案件清單 -->
+    <section id="view-cases" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 id="casesHeading" class="text-2xl font-black"></h2>
+          <p id="casesSub" class="text-sm" style="color:var(--ink-muted);"></p>
+        </div>
+        <button type="button" onclick="navigate('home')" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="backHome"></button>
+      </div>
+      <div class="flex flex-wrap gap-2 mb-4" id="caseCategoryTabs"></div>
+      <div id="casesGrid" class="md-grid-2"></div>
+    </section>
+
+    <!-- 遊戲主流程 -->
+    <section id="view-game" class="hidden">
+      <div class="pixel-box p-4 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span id="gameCaseCode" class="pixel-pill text-xs"></span>
+            <h2 id="gameCaseTitle" class="text-lg font-black mt-1"></h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEvidenceModal()" class="pixel-btn-sec px-3 py-1.5 text-xs">
+              🎒 <span data-i18n="evidenceBag"></span> (<span id="clueCountBadge">0</span>)
+            </button>
+            <button type="button" onclick="confirmExitCase()" class="pixel-btn-sec px-3 py-1.5 text-xs" style="background:#f7dfdc;color:#7a261e;" data-i18n="exitCase"></button>
+          </div>
+        </div>
+
+        <div id="senMicroGoalBar" class="hidden mb-3 p-2.5 flex flex-wrap items-center justify-between gap-2" style="background:#d9eef7;border:2px solid #2b4c5e;">
+          <div class="text-xs font-black" style="color:#163140;">
+            🧩 <span data-i18n="senGoalPrefix"></span><span id="senMicroGoalText"></span>
+          </div>
+          <button type="button" onclick="speakCurrentSenGoal()" class="pixel-btn-sec px-2.5 py-1 text-xs" data-i18n="readAloud"></button>
+        </div>
+
+        <div class="grid grid-cols-6 gap-1.5 text-center text-xs font-bold" id="phaseStepper">
+          <div data-step="intro_anim" class="p-1.5 pixel-box-warm" data-i18n="step1"></div>
+          <div data-step="brief" class="p-1.5 pixel-box-warm" data-i18n="step2"></div>
+          <div data-step="scene" class="p-1.5 pixel-box-warm" data-i18n="step3"></div>
+          <div data-step="interrogate" class="p-1.5 pixel-box-warm" data-i18n="step4"></div>
+          <div data-step="court" class="p-1.5 pixel-box-warm" data-i18n="step5"></div>
+          <div data-step="result" class="p-1.5 pixel-box-warm" data-i18n="step6"></div>
+        </div>
+      </div>
+
+      <!-- 階段 1：動畫 -->
+      <div id="phase-intro_anim" class="pixel-box p-5 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="pixel-pill" data-i18n="introAnimPill"></span>
+            <h3 id="introAnimTitle" class="text-lg font-black mt-1"></h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="introSlideCounter" class="text-xs font-bold"></span>
+            <button type="button" onclick="skipIntroAnimToBrief()" class="pixel-btn-sec px-3 py-1 text-xs" data-i18n="skipAnim"></button>
+          </div>
+        </div>
+        <div class="canvas-frame mb-3"><canvas id="introAnimCanvas" width="800" height="320" style="cursor:pointer;" onclick="nextIntroSlide()"></canvas></div>
+        <div class="pixel-box-warm p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex-1">
+            <div id="introCaptionSpeaker" class="text-xs font-black" style="color:var(--walnut);"></div>
+            <p id="introCaptionText" class="text-sm font-bold leading-relaxed mt-1"></p>
+          </div>
+          <button type="button" id="introNextBtn" onclick="nextIntroSlide()" class="pixel-btn-gold px-5 py-2.5 text-xs"></button>
+        </div>
+      </div>
+
+      <!-- 階段 2：簡報 -->
+      <div id="phase-brief" class="hidden pixel-box p-6 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center gap-5">
+          <div class="flex items-center justify-center shrink-0" style="width:112px;height:112px;background:#e6dacb;border:3px solid #3e2723;">
+            <canvas id="briefWitnessCanvas" width="48" height="48" class="pixelated" style="width:96px;height:96px;"></canvas>
+          </div>
+          <div class="flex-1">
+            <span class="pixel-pill mb-1" data-i18n="briefPill"></span>
+            <h3 id="briefHeadline" class="text-xl font-black mt-1"></h3>
+            <p id="briefSummary" class="text-sm leading-relaxed mt-2" style="color:var(--ink-muted);"></p>
+            <div id="briefPreventionBox" class="pixel-box-warm p-3 mt-3 text-xs font-bold" style="background:#e3f0e2;color:#245226;"></div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4" style="border-top:3px solid #3e2723;">
+          <div class="text-sm font-black mb-2" data-i18n="selectDiffTitle"></div>
+          <div class="md-grid-2">
+            <button type="button" id="diffEasyBtn" onclick="selectDifficulty('easy')" class="pixel-btn-gold p-3.5 text-left">
+              <div class="text-sm font-black" data-i18n="diffEasyTitle"></div>
+              <div class="text-xs mt-1" data-i18n="diffEasyDesc"></div>
+            </button>
+            <button type="button" id="diffHardBtn" onclick="selectDifficulty('hard')" class="pixel-btn-sec p-3.5 text-left">
+              <div class="text-sm font-black" data-i18n="diffHardTitle"></div>
+              <div class="text-xs mt-1" data-i18n="diffHardDesc"></div>
+            </button>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-between">
+          <button type="button" onclick="setGamePhase('intro_anim')" class="pixel-btn-sec px-4 py-2 text-xs" data-i18n="rewatchAnim"></button>
+          <button type="button" onclick="enterSceneFromBrief()" class="pixel-btn px-6 py-2.5 text-sm" data-i18n="enterSceneBtn"></button>
+        </div>
+      </div>
+
+      <!-- 階段 3：現場勘查 -->
+      <div id="phase-scene" class="hidden">
+        <div class="md-grid-12">
+          <div class="md-col-9">
+            <div id="hardTimerBar" class="hidden mb-2 px-4 py-2 pixel-box-warm flex items-center justify-between text-xs font-black" style="background:#f7dfdc;color:#7a261e;">
+              <span id="hardEventBadge"></span>
+              <span id="hardTimerText"></span>
+            </div>
+            <div id="hardStepsCard" class="hidden mb-2 p-3 pixel-box-warm text-xs" style="background:#faecd4;">
+              <div class="font-black mb-1" data-i18n="hardStepsTitle"></div>
+              <div id="hardStepsChecklist" class="grid grid-cols-3 gap-2 font-bold"></div>
+            </div>
+            <div class="canvas-frame"><canvas id="sceneCanvas" width="800" height="480"></canvas></div>
+            <div class="pixel-box-warm px-4 py-2.5 mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span data-i18n="sceneControlHint"></span>
+              <span id="sceneHoverLabel" class="font-bold" style="color:var(--walnut);"></span>
+            </div>
+            <div class="flex justify-center gap-2 mt-3">
+              <button type="button" onpointerdown="setTouchDir(0,-1)" onpointerup="clearTouchDir()" onpointerleave="clearTouchDir()" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="dirUp"></button>
+              <button type="button" onpointerdown="setTouchDir(-1,0)" onpointerup="clearTouchDir()" onpointerleave="clearTouchDir()" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="dirLeft"></button>
+              <button type="button" onpointerdown="setTouchDir(0,1)" onpointerup="clearTouchDir()" onpointerleave="clearTouchDir()" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="dirDown"></button>
+              <button type="button" onpointerdown="setTouchDir(1,0)" onpointerup="clearTouchDir()" onpointerleave="clearTouchDir()" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="dirRight"></button>
+            </div>
+          </div>
+          <div class="md-col-3 space-y-4">
+            <div class="pixel-box p-4">
+              <div class="flex items-center justify-between text-xs font-black mb-2">
+                <span data-i18n="collectedCluesTitle"></span>
+                <span id="sceneProgressText">0 / 0</span>
+              </div>
+              <div id="sceneClueList" class="space-y-2" style="max-height:220px;overflow-y:auto;"></div>
+            </div>
+            <div class="pixel-box-warm p-4">
+              <div class="text-xs font-black mb-1" data-i18n="inventoryTitle"></div>
+              <div id="sceneInventoryList" class="text-xs" style="color:var(--ink-muted);"></div>
+            </div>
+            <button type="button" onclick="setGamePhase('interrogate')" class="pixel-btn w-full py-3 text-xs" data-i18n="goToInterrogate"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段 4：證人詢問 -->
+      <div id="phase-interrogate" class="hidden pixel-box p-5 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4" style="border-bottom:3px solid #3e2723;">
+          <div>
+            <span class="pixel-pill" data-i18n="interrogatePill"></span>
+            <h3 id="witnessHeaderName" class="text-lg font-black mt-1"></h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="replayWitnessSpeech()" class="pixel-btn-sec px-3 py-1.5 text-xs" data-i18n="replayVoice"></button>
+            <button type="button" id="muteToggleBtn" onclick="toggleSpeechMute()" class="pixel-btn-sec px-3 py-1.5 text-xs"></button>
+          </div>
+        </div>
+        <div class="md-grid-12 items-center mb-5">
+          <div class="md-col-4 text-center">
+            <div class="mx-auto flex items-center justify-center" style="width:140px;height:140px;background:#e6dacb;border:3px solid #3e2723;">
+              <canvas id="interrogateWitnessCanvas" width="48" height="48" class="pixelated" style="width:124px;height:124px;"></canvas>
+            </div>
+            <div id="witnessVoiceBadge" class="text-xs font-bold mt-2" style="color:var(--walnut);"></div>
+          </div>
+          <div class="md-col-8">
+            <div class="pixel-box-warm p-4">
+              <div id="dialogueSpeakerLabel" class="text-xs font-black mb-1" style="color:var(--walnut);"></div>
+              <p id="dialogueText" class="text-sm font-bold leading-relaxed"></p>
+              <div class="mt-3 pt-2 flex items-center justify-between text-xs" style="border-top:2px solid #cbb7a2;">
+                <span style="color:var(--ink-muted);" data-i18n="clickQuestionHint"></span>
+                <span id="voiceStatusText" class="font-bold" style="color:#245226;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-5">
+          <div class="text-xs font-black mb-2" data-i18n="chooseQuestion"></div>
+          <div id="questionButtons" class="md-grid-2"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3" style="border-top:3px solid #3e2723;">
+          <button type="button" onclick="setGamePhase('scene')" class="pixel-btn-sec px-4 py-2 text-xs" data-i18n="backToScene"></button>
+          <button type="button" onclick="enterCourtPhase()" class="pixel-btn-gold px-5 py-2.5 text-xs" data-i18n="goToCourt"></button>
+        </div>
+      </div>
+
+      <!-- 階段 5：法庭審判 -->
+      <div id="phase-court" class="hidden pixel-box p-5 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4" style="border-bottom:3px solid #3e2723;">
+          <div>
+            <span class="pixel-pill" style="background:#e3f0e2;" data-i18n="courtPill"></span>
+            <h3 class="text-lg font-black mt-1" data-i18n="courtTitle"></h3>
+          </div>
+          <span class="text-xs font-bold" style="color:var(--walnut);" data-i18n="courtSub"></span>
+        </div>
+        <div class="canvas-frame mb-4" style="max-width:760px;"><canvas id="courtAnimCanvas" width="760" height="190"></canvas></div>
+        <div id="courtJudgeSpeech" class="pixel-box-warm p-3 mb-4 text-xs font-bold leading-relaxed" data-i18n="courtJudgeSpeech"></div>
+        <div class="mb-5">
+          <div class="text-sm font-black mb-2" data-i18n="courtStep1"></div>
+          <div id="courtEvidenceJudgments" class="space-y-2"></div>
+        </div>
+        <div class="mb-5">
+          <div class="text-sm font-black mb-2" data-i18n="courtStep2"></div>
+          <div id="courtLawOptions" class="space-y-2"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3" style="border-top:3px solid #3e2723;">
+          <button type="button" onclick="setGamePhase('interrogate')" class="pixel-btn-sec px-4 py-2 text-xs" data-i18n="backToInterrogate"></button>
+          <button type="button" onclick="handleCourtVerdictSubmit()" class="pixel-btn-gold px-6 py-2.5 text-xs" data-i18n="submitVerdictBtn"></button>
+        </div>
+      </div>
+
+      <!-- 階段 6：結算 -->
+      <div id="phase-result" class="hidden pixel-box p-6 max-w-3xl mx-auto text-center">
+        <div id="resultIcon" class="text-3xl mb-2">🏆</div>
+        <h3 id="resultTitle" class="text-2xl font-black"></h3>
+        <p id="resultSubtitle" class="text-xs leading-relaxed mt-1 mb-4" style="color:var(--ink-muted);"></p>
+        <div class="grid grid-cols-4 gap-2 mb-4">
+          <div class="pixel-box-warm p-2.5" style="background:#f8ebd0;">
+            <div class="text-xs font-bold" data-i18n="scoreTotal"></div>
+            <div class="text-xl font-black mt-1"><span id="resScore">0</span></div>
+          </div>
+          <div class="pixel-box-warm p-2.5">
+            <div class="text-xs" data-i18n="scoreLaw"></div>
+            <div id="resConclusionScore" class="text-sm font-black mt-1" style="color:#245226;">0/50</div>
+          </div>
+          <div class="pixel-box-warm p-2.5">
+            <div class="text-xs" data-i18n="scoreKey"></div>
+            <div id="resKeyScore" class="text-sm font-black mt-1">0/30</div>
+          </div>
+          <div class="pixel-box-warm p-2.5">
+            <div class="text-xs" data-i18n="scoreClue"></div>
+            <div id="resClueScore" class="text-sm font-black mt-1">0/20</div>
+          </div>
+        </div>
+        <div id="resRewardBanner" class="pixel-box-warm p-3 mb-4 text-xs font-black" style="background:#e3f0e2;color:#245226;"></div>
+        <div class="text-left pixel-box-warm p-4 mb-3" style="background:#f7dfdc;border-color:#7a261e;">
+          <div class="text-sm font-black" style="color:#7a261e;" data-i18n="lawBoxTitle"></div>
+          <div id="resultLawArticle" class="text-xs font-black mt-1"></div>
+          <p id="resultLawReason" class="text-xs leading-relaxed mt-1"></p>
+        </div>
+        <div class="text-left pixel-box-warm p-4 mb-5" style="background:#e3f0e2;border-color:#245226;">
+          <div class="text-sm font-black" style="color:#245226;" data-i18n="prevBoxTitle"></div>
+          <p id="knowledgeBody" class="text-xs leading-relaxed mt-1"></p>
+          <div id="knowledgeTakeaway" class="text-xs font-black mt-2" style="color:#245226;"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onclick="if (currentCase) startCase(currentCase.id)" class="pixel-btn-sec px-4 py-2 text-xs" data-i18n="replayCase"></button>
+          <button type="button" onclick="navigate('cases')" class="pixel-btn px-4 py-2 text-xs" data-i18n="otherCases"></button>
+          <button type="button" onclick="navigate('achievements')" class="pixel-btn-sec px-4 py-2 text-xs" data-i18n="goAch"></button>
+          <button type="button" onclick="navigate('shop')" class="pixel-btn-gold px-4 py-2 text-xs" data-i18n="goShop"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 商店 -->
+    <section id="view-shop" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-2xl font-black" data-i18n="shopHeading"></h2>
+          <p class="text-sm" style="color:var(--ink-muted);" data-i18n="shopSubDesc"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="pixel-pill">🪙 <span data-i18n="balanceLabel"></span>: <span id="shopCoins">250</span></span>
+          <button type="button" onclick="navigate('home')" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="backHome"></button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <button type="button" id="shopTabOutfits" onclick="switchShopTab('outfits')" class="pixel-btn px-3.5 py-2 text-xs" data-i18n="shopTabOutfits"></button>
+        <button type="button" id="shopTabWallArt" onclick="switchShopTab('wallart')" class="pixel-btn-sec px-3.5 py-2 text-xs" data-i18n="shopTabWallArt"></button>
+        <button type="button" id="shopTabWallpaper" onclick="switchShopTab('wallpaper')" class="pixel-btn-sec px-3.5 py-2 text-xs" data-i18n="shopTabWallpaper"></button>
+        <button type="button" id="shopTabFurniture" onclick="switchShopTab('furniture')" class="pixel-btn-sec px-3.5 py-2 text-xs" data-i18n="shopTabFurniture"></button>
+      </div>
+      <div class="md-grid-12 items-start">
+        <div id="shopGrid" class="md-col-8 md-grid-2"></div>
+        <aside id="shopPreviewPanel" class="md-col-4 pixel-box p-5 text-center space-y-3" style="background:#f6efe4;"></aside>
+      </div>
+    </section>
+
+    <!-- 我的事務所 -->
+    <section id="view-office" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-2xl font-black" data-i18n="officeHeading"></h2>
+          <p class="text-sm" style="color:var(--ink-muted);" data-i18n="officeSubDesc"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="officeFurnitureCount" class="pixel-pill"></span>
+          <button type="button" id="officeEditToggleBtn" onclick="toggleOfficeEditMode()" class="pixel-btn px-3.5 py-2 text-xs"></button>
+          <button type="button" onclick="navigate('home')" class="pixel-btn-sec px-3.5 py-2 text-xs" data-i18n="backHome"></button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pixel-box-warm p-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="floorBtn-f1" onclick="switchOfficeFloor('f1')" class="pixel-btn px-3.5 py-1.5 text-xs"></button>
+          <button type="button" id="floorBtn-f2" onclick="switchOfficeFloor('f2')" class="pixel-btn-sec px-3.5 py-1.5 text-xs"></button>
+          <button type="button" id="floorBtn-f3" onclick="switchOfficeFloor('f3')" class="pixel-btn-sec px-3.5 py-1.5 text-xs"></button>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span data-i18n="wallpaperSelectLabel"></span>
+          <select id="officeWallpaperSelect" onchange="changeWallpaperFromSelect(this.value)" class="px-2 py-1 text-xs font-bold" style="background:#faf4ea;border:2px solid #3e2723;"></select>
+        </div>
+      </div>
+      <div class="pixel-box p-4" style="background:#f6efe4;">
+        <div id="officeEditBanner" class="hidden mb-3 p-3 pixel-box-warm flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style="background:#f8ebd0;">
+          <span data-i18n="officeEditHint"></span>
+          <button type="button" onclick="resetOfficeLayout()" class="pixel-btn-sec px-3 py-1 text-xs" data-i18n="resetLayoutBtn"></button>
+        </div>
+        <div class="canvas-frame"><canvas id="officeCanvas" width="800" height="480"></canvas></div>
+        <div id="officeNormalHint" class="pixel-box-warm px-4 py-2.5 mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span data-i18n="officeNormalMoveHint"></span>
+          <span id="officeCurrentFloorLabel" class="font-bold" style="color:var(--walnut);"></span>
+        </div>
+        <div id="officeWarehousePanel" class="hidden mt-4 pixel-box-warm p-4">
+          <div class="text-xs font-black mb-2" data-i18n="warehouseTitle"></div>
+          <div id="officeWarehouseGrid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 勳章與稱號 -->
+    <section id="view-achievements" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-2xl font-black" data-i18n="achHeading"></h2>
+          <p class="text-sm" style="color:var(--ink-muted);" data-i18n="achSubDesc"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="resetAllDataPrompt()" class="pixel-btn-sec px-3 py-2 text-xs" style="background:#f7dfdc;color:#7a261e;" data-i18n="clearSaveBtn"></button>
+          <button type="button" onclick="navigate('home')" class="pixel-btn-sec px-4 py-2 text-sm" data-i18n="backHome"></button>
+        </div>
+      </div>
+      <div class="pixel-box p-5 mb-5" style="background:#f8efe2;">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="pixel-pill" data-i18n="rankPill"></span>
+            <h3 id="achCurrentRankTitle" class="text-xl font-black mt-1"></h3>
+          </div>
+          <div id="achRankProgressText" class="text-xs font-bold"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs" id="ranksGrid6"></div>
+      </div>
+      <div class="pixel-box p-5 mb-5">
+        <h3 class="text-base font-black mb-3" data-i18n="badgesWallTitle"></h3>
+        <div id="badgesGrid" class="md-grid-2"></div>
+      </div>
+      <div class="pixel-box p-5">
+        <h3 class="text-base font-black mb-3" data-i18n="historyTitle"></h3>
+        <div id="historyList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 證據發現彈窗 -->
+  <div id="clueDiscoveryModal" class="modal-backdrop hidden">
+    <div class="pixel-box p-6 max-w-md w-full">
+      <div class="flex items-center justify-between mb-2">
+        <span id="clueModalBadge" class="pixel-pill"></span>
+        <span id="clueModalSource" class="text-xs font-bold" style="color:var(--walnut);"></span>
+      </div>
+      <h3 id="clueModalTitle" class="text-lg font-black mb-2"></h3>
+      <p id="clueModalDesc" class="text-sm leading-relaxed mb-4"></p>
+      <div class="mb-4">
+        <div class="flex items-center justify-between text-xs font-bold mb-1">
+          <span data-i18n="clueReadLabel"></span>
+          <span id="clueCountdownLabel"></span>
+        </div>
+        <div style="width:100%;height:14px;background:#e6dacb;border:2px solid #3e2723;">
+          <div id="clueCountdownBar" style="width:0%;height:100%;background:#c4923b;transition:width 0.1s linear;"></div>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="clueConfirmBtn" onclick="confirmClueModal()" disabled class="pixel-btn-gold px-5 py-2 text-xs"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用彈窗 -->
+  <div id="modalOverlay" class="modal-backdrop hidden">
+    <div class="pixel-box p-6 max-w-md w-full">
+      <h3 id="modalTitle" class="text-lg font-black mb-2"></h3>
+      <div id="modalBody" class="text-sm leading-relaxed mb-5" style="color:var(--ink-muted);"></div>
+      <div id="modalButtons" class="flex flex-wrap justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- 證據袋彈窗 -->
+  <div id="evidenceModal" class="modal-backdrop hidden">
+    <div class="pixel-box p-6 max-w-lg w-full" style="max-height:82vh;overflow-y:auto;">
+      <div class="flex items-center justify-between pb-2 mb-3" style="border-bottom:3px solid #3e2723;">
+        <h3 class="text-lg font-black" data-i18n="evidenceBagTitle"></h3>
+        <button type="button" onclick="closeEvidenceModal()" class="pixel-btn-sec px-3 py-1 text-xs" data-i18n="closeBtn"></button>
+      </div>
+      <div id="evidenceModalList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- 宣判動畫覆蓋層 -->
+  <div id="verdictOverlay" class="verdict-overlay hidden">
+    <div id="verdictStage" class="flex flex-col items-center justify-center text-center gap-4" style="position:relative;z-index:10;">
+      <div class="flex items-center justify-center" style="width:144px;height:144px;background:#e6dacb;border:4px solid #281e18;box-shadow:5px 5px 0 #281e18;">
+        <canvas id="verdictWitnessCanvas" width="48" height="48" class="pixelated" style="width:128px;height:128px;"></canvas>
+      </div>
+      <div id="verdictStamp" class="verdict-stamp"></div>
+      <p id="verdictCaption" class="text-sm font-black px-4 py-2" style="background:#faf4ea;color:#281e18;border:3px solid #281e18;box-shadow:3px 3px 0 #281e18;"></p>
+      <button type="button" onclick="finishVerdictAnimation()" class="pixel-btn-sec px-4 py-1.5 text-xs" data-i18n="skipVerdictBtn"></button>
+    </div>
+    <div id="verdictFxLayer" style="position:fixed;inset:0;pointer-events:none;overflow:hidden;"></div>
+  </div>
+
+  <script>
+    const MULTI_SAVE_KEY = "integrity_office_multi_v31";
+    const MOVE_SPEED = 2.6;
+
+    const I18N = {
+      "zh-Hant": {
+        docTitle: "廉政事務所 3.0｜純像素風反貪與防貪教育遊戲",
+        brandTitle: "廉政事務所 3.0",
+        brandSub: "20 大案件・1/2 樓與房間・自訂立繪・語音包",
+        account: "專員檔案",
+        settings: "設定",
+        senOff: "🧩 SEN：關",
+        senOn: "🧩 SEN：開",
+        senActiveTag: "🧩 SEN 專注輔助已開啟",
+        backHome: "← 返回首頁",
+        coinsLabel: "金幣",
+        repLabel: "聲望",
+        badgesLabel: "勳章",
+        bannerTag1: "防貪先於反貪",
+        bannerTag2: "20 大案件・多層樓辦公室",
+        welcomeTitle: "廉政事務所 3.0：像素反貪推理",
+        welcomeDesc: "挑戰 20 個反貪與防貪案件、面對困難模式多步驟查案與突發狀況、切換 1 樓大廳／2 樓檔案室／會議室，並在晉升高階時自訂專屬立繪！",
+        actionTitle: "🕹 專員行動選單",
+        actionDesc: "選擇辦案任務、成就勳章牆、廉政商店或巡視 1/2 樓事務所。",
+        startCase: "🕵 開始辦案（20案）",
+        startCaseSub: "5 大類別・20 個完整案件",
+        shop: "🛍 廉政商店",
+        shopSub: "裝扮・掛畫・牆紙・家具",
+        office: "🏢 我的事務所（1/2樓）",
+        officeSub: "1樓・2樓・會議室・換牆紙",
+        ach: "🏅 勳章與稱號",
+        achSub: "6 階稱號・8 枚勳章・紀錄",
+        homeTipTitle: "💡 防貪核心觀念（防貪先於反貪）",
+        homeTipDesc: "制度透明、利益申報與事前拒收不當利益，能從源頭預防貪腐發生；每完成案件或挑戰更高難度，都能累積防貪經驗與聲望。",
+        portraitBadge: "專員立繪",
+        goProfileBtn: "專員檔案 / 自訂立繪",
+        rankPrefix: "稱號：",
+        defaultPlayerName: "專員一號",
+        accHeading: "🪪 專員帳號與多存檔管理",
+        accSub: "支援多名專員獨立存檔槽切換、外觀設定，以及「黃金專員（第3高階）」專屬立繪自訂。",
+        portraitPreview: "專員立繪預覽",
+        profileFormTitle: "建立／更新專員基本資料",
+        profileNameLabel: "專員姓名 / 代號",
+        genderLabel: "外觀性別",
+        genderMale: "♂ 男專員",
+        genderFemale: "♀ 女專員",
+        btnNewSlot: "＋ 另存為新專員槽",
+        btnSaveProfile: "✓ 儲存目前專員",
+        customPortraitTitle: "🎨 專屬立繪自訂工坊",
+        customPortraitDesc: "到達第 3 高階「黃金專員」或以上即可自由切換 5 種髮型、5 種表情、4 種姿勢！",
+        customPortraitUnlocked: "✓ 已解鎖專屬立繪自訂",
+        customPortraitLocked: "需達第3高階「黃金專員」(160+聲望)",
+        hairLabel: "1. 髮型（5 款）",
+        exprLabel: "2. 表情（5 種）",
+        poseLabel: "3. 姿勢（4 種）",
+        slotListTitle: "已建立的存檔槽（點擊切換）",
+        slotInUse: "（使用中）",
+        btnSwitch: "切換",
+        btnDelete: "刪除",
+        casesHeading: "📁 廉政教育案件清單（20 大案件）",
+        casesSub: "涵蓋公共工程、採購招標、校園與學術、金融與企業、行政與防貪制度五大領域。",
+        catAll: "全部（20案）",
+        catEng: "工程與審批（4）",
+        catProc: "採購與招標（4）",
+        catCampus: "校園與學術（4）",
+        catFin: "金融與企業（4）",
+        catPrev: "行政與防貪（4）",
+        bestScore: "最佳",
+        notPlayed: "未挑戰",
+        pointsUnit: "分",
+        witnessLabel: "證人：",
+        startInvestigate: "開始辦案 →",
+        evidenceBag: "證據袋",
+        evidenceBagTitle: "🎒 專員證據袋",
+        emptyBag: "證據袋目前是空的。",
+        closeBtn: "關閉",
+        exitCase: "離開案件",
+        senGoalPrefix: "專注目標：",
+        readAloud: "🔊 唸給我聽",
+        step1: "1. 故事動畫",
+        step2: "2. 任務簡報",
+        step3: "3. 現場勘查",
+        step4: "4. 證人詢問",
+        step5: "5. 法官審判",
+        step6: "6. 律法結算",
+        introAnimPill: "🎬 防貪前導故事動畫",
+        slideCounter: "分鏡",
+        skipAnim: "跳過動畫 →",
+        nextSlide: "下一幕 →",
+        goToBrief: "前往案件簡報 →",
+        briefPill: "案件簡報",
+        selectDiffTitle: "選擇調查難度：",
+        diffEasyTitle: "🌱 簡單模式（清晰引導・無倒數）",
+        diffEasyDesc: "線索家具標示清楚・無時間壓力・適合新手與 SEN 模式",
+        diffHardTitle: "🔥 困難模式（多步驟查案＋雙突發＋限時）",
+        diffHardDesc: "需先完成查案步驟＋中途觸發突發事件＋干擾假證據更多",
+        rewatchAnim: "← 重看故事動畫",
+        enterSceneBtn: "進入 2.5D 現場勘查 →",
+        hardStepsTitle: "📋 困難模式・多步驟查案程序：",
+        hardStep1: "蒐集第 1 項線索",
+        hardStep2: "蒐集第 2 項線索",
+        hardStep3: "打開證據袋核對",
+        sceneControlHint: "🖱 拖曳小人或點擊地面/家具移動 ｜ ⌨ WASD / 方向鍵",
+        hoverDefault: "指向家具查看名稱",
+        hoverFurnPrefix: "家具：",
+        dirUp: "▲ 上", dirLeft: "◀ 左", dirDown: "▼ 下", dirRight: "▶ 右",
+        collectedCluesTitle: "🔍 已蒐集線索",
+        noCluesYet: "尚未蒐集線索，點擊或拖曳小人調查家具！",
+        inventoryTitle: "🗝 隨身道具",
+        noItemsYet: "尚未取得特殊道具",
+        goToInterrogate: "前往證人詢問室 →",
+        interrogatePill: "🗣 證人詢問室",
+        replayVoice: "🔊 重播語音",
+        muteOff: "🔇 靜音：關",
+        muteOn: "🔇 靜音：開",
+        clickQuestionHint: "點擊下方問題與證人交鋒",
+        voiceIdle: "待命中",
+        voiceMuted: "已靜音",
+        voiceUnsupported: "不支援語音",
+        voiceSpeaking: "播報中…",
+        voiceDone: "播報完成",
+        chooseQuestion: "選擇提問：",
+        backToScene: "← 返回現場補蒐",
+        goToCourt: "⚖ 提交證據並進入廉政法庭 →",
+        courtPill: "⚖ 廉政法庭・法官視角互動審判",
+        courtTitle: "審查疑點證據 → 選擇對應律法條文",
+        courtSub: "逐步裁定・公正審理",
+        courtJudgeSpeech: "👨‍⚖️ 法官：請先逐一判定證據／疑點是否具有有效證明力，再選擇適用的律法條文！",
+        courtStep1: "步驟一：判定證據／疑點效力",
+        courtStep2: "步驟二：選擇適用的相關律法條文與審判裁定",
+        validEvidenceBtn: "⚖ 有效證據",
+        invalidEvidenceBtn: "✕ 無效／干擾",
+        foundInScene: "✓ 已在現場蒐集",
+        notFoundInScene: "（未在現場蒐集，法官視角亦可參考）",
+        backToInterrogate: "← 返回詢問室",
+        submitVerdictBtn: "🔨 敲槌宣判並揭曉結果 →",
+        scoreTotal: "綜合評分",
+        scoreLaw: "法條裁定",
+        scoreKey: "關鍵證據",
+        scoreClue: "勘查完整",
+        lawBoxTitle: "📜 相關律法與違規說明",
+        prevBoxTitle: "🛡 防貪先於反貪：事前預防重點",
+        replayCase: "🔄 重玩本案",
+        otherCases: "📁 其他案件",
+        goAch: "🏅 勳章與紀錄",
+        goShop: "🛍 前往商店",
+        arrestSuccessTitle: "成功逮捕・依法究責",
+        arrestSuccessSub: "證據效力判定明確且適用法條正確，成功完成本次反貪任務！",
+        acquitTitle: "無罪釋放（未達定罪條件）",
+        acquitSub: "本次未成功逮捕，但您仍獲得參與獎勵；請閱讀下方律法與防貪解析。",
+        stampArrest: "成功逮捕",
+        stampAcquit: "無罪釋放",
+        skipVerdictBtn: "略過動畫，查看律法結算 →",
+        shopHeading: "🛍 廉政事務所商店",
+        shopSubDesc: "擴充偵探裝扮、牆面掛畫、辦公室牆紙與地面家具，所有品項皆可試看或購買。",
+        balanceLabel: "餘額",
+        shopTabOutfits: "👕 偵探裝扮",
+        shopTabWallArt: "🖼 牆面掛畫",
+        shopTabWallpaper: "🧱 辦公室牆紙",
+        shopTabFurniture: "🪑 地面家具",
+        freeItem: "免費基本款",
+        btnTryOn: "👀 試穿",
+        btnWearing: "✓ 穿戴中",
+        btnWear: "穿戴",
+        btnBuy: "購買",
+        btnOwned: "✓ 已擁有",
+        btnInUse: "✓ 使用中",
+        btnMounted: "✓ 掛載中",
+        btnMount: "掛上牆面",
+        btnApply: "套用牆紙",
+        officeHeading: "🏢 巡視我的 2.5D 事務所",
+        officeSubDesc: "切換 1 樓調查大廳、2 樓廉政檔案室或 2 樓側廳防貪會議室，支援換牆紙與擺設。",
+        officeEditBtn: "🛠 佈置模式",
+        officeDoneBtn: "✓ 完成佈置",
+        wallpaperSelectLabel: "牆紙：",
+        officeEditHint: "🛠 佈置模式：拖曳家具調整本樓層位置，或從下方倉庫「增加／收回」。",
+        resetLayoutBtn: "↺ 恢復預設",
+        officeNormalMoveHint: "🖱 按住拖曳小人或點擊地面走動 ｜ ⌨ WASD / 方向鍵",
+        currentFloorPrefix: "目前樓層：",
+        placedPrefix: "已擺設：",
+        warehouseTitle: "📦 本樓層家具倉庫（增加／收回）",
+        storeInWarehouse: "收回倉庫",
+        placeInRoom: "＋ 增加擺設",
+        achHeading: "🏅 專員勳章、6 階稱號與辦案紀錄",
+        achSubDesc: "完成案件、困難模式與蒐證即可解鎖對應勳章與晉升稱號！",
+        clearSaveBtn: "清除目前存檔",
+        rankPill: "🎖 專員階級稱號（6 階・第3高階解鎖自訂立繪）",
+        badgesWallTitle: "🏆 成就勳章牆（需達成對應條件解鎖）",
+        unlockedTag: "（已解鎖）",
+        lockedTag: "（未解鎖）",
+        historyTitle: "📜 歷史結案紀錄",
+        noHistoryYet: "尚無結案紀錄，前往「開始辦案」挑戰第一個任務吧！",
+        clueReadLabel: "📖 仔細閱讀證據內容",
+        clueWaitBtn: "⏳ 請先閱讀...",
+        clueConfirmBtn: "✓ 確認收入證據袋",
+        clueTagKey: "關鍵線索",
+        clueTagDecoy: "干擾疑點",
+        clueTagNormal: "一般線索",
+        settingsTitle: "⚙ 系統設定（語言・語音包・字體・SEN）",
+        settingsLang: "語言介面",
+        settingsVoice: "🎙 語音包選擇",
+        settingsFont: "文字大小",
+        fontNormal: "標準 (100%)",
+        fontLarge: "放大 (115%)",
+        fontXLarge: "特大 (130%)",
+        doneBtn: "完成",
+        cancelBtn: "取消",
+        okBtn: "我知道了",
+        ttsLang: "zh-TW"
+      },
+      "zh-Hans": {
+        docTitle: "廉政事务所 3.0｜纯像素风反贪与防贪教育游戏",
+        brandTitle: "廉政事务所 3.0",
+        brandSub: "20 大案件・1/2 楼与房间・自定立绘・语音包",
+        account: "专员档案",
+        settings: "设置",
+        senOff: "🧩 SEN：关",
+        senOn: "🧩 SEN：开",
+        senActiveTag: "🧩 SEN 专注辅助已开启",
+        backHome: "← 返回首页",
+        coinsLabel: "金币",
+        repLabel: "声望",
+        badgesLabel: "勋章",
+        bannerTag1: "防贪先于反贪",
+        bannerTag2: "20 大案件・多层楼办公室",
+        welcomeTitle: "廉政事务所 3.0：像素反贪推理",
+        welcomeDesc: "挑战 20 个反贪与防贪案件、面对困难模式多步骤查案与突发状况、切换 1 楼大厅／2 楼档案室／会议室，并在晋升高阶时自定专属立绘！",
+        actionTitle: "🕹 专员行动选单",
+        actionDesc: "选择办案任务、成就勋章墙、廉政商店或巡视 1/2 楼事务所。",
+        startCase: "🕵 开始办案（20案）",
+        startCaseSub: "5 大类别・20 个完整案件",
+        shop: "🛍 廉政商店",
+        shopSub: "装扮・挂画・墙纸・家具",
+        office: "🏢 我的事务所（1/2楼）",
+        officeSub: "1楼・2楼・会议室・换墙纸",
+        ach: "🏅 勋章与称号",
+        achSub: "6 阶称号・8 枚勋章・记录",
+        homeTipTitle: "💡 防贪核心观念（防贪先于反贪）",
+        homeTipDesc: "制度透明、利益申报与事前拒收不当利益，能从源头预防贪腐发生；每完成案件或挑战更高难度，都能累积防贪经验与声望。",
+        portraitBadge: "专员立绘",
+        goProfileBtn: "专员档案 / 自定立绘",
+        rankPrefix: "称号：",
+        defaultPlayerName: "专员一号",
+        accHeading: "🪪 专员账号与多存档管理",
+        accSub: "支持多名专员独立存档槽切换、外观设置，以及「黄金专员（第3高阶）」专属立绘自定。",
+        portraitPreview: "专员立绘预览",
+        profileFormTitle: "建立／更新专员基本资料",
+        profileNameLabel: "专员姓名 / 代号",
+        genderLabel: "外观性别",
+        genderMale: "♂ 男专员",
+        genderFemale: "♀ 女专员",
+        btnNewSlot: "＋ 另存为新专员槽",
+        btnSaveProfile: "✓ 保存当前专员",
+        customPortraitTitle: "🎨 专属立绘自定工坊",
+        customPortraitDesc: "到达第 3 高阶「黄金专员」或以上即可自由切换 5 种发型、5 种表情、4 种姿势！",
+        customPortraitUnlocked: "✓ 已解锁专属立绘自定",
+        customPortraitLocked: "需达第3高阶「黄金专员」(160+声望)",
+        hairLabel: "1. 发型（5 款）",
+        exprLabel: "2. 表情（5 种）",
+        poseLabel: "3. 姿势（4 种）",
+        slotListTitle: "已建立的存档槽（点击切换）",
+        slotInUse: "（使用中）",
+        btnSwitch: "切换",
+        btnDelete: "删除",
+        casesHeading: "📁 廉政教育案件清单（20 大案件）",
+        casesSub: "涵盖公共工程、采购招标、校园与学术、金融与企业、行政与防贪制度五大领域。",
+        catAll: "全部（20案）",
+        catEng: "工程与审批（4）",
+        catProc: "采购与招标（4）",
+        catCampus: "校园与学术（4）",
+        catFin: "金融与企业（4）",
+        catPrev: "行政与防贪（4）",
+        bestScore: "最佳",
+        notPlayed: "未挑战",
+        pointsUnit: "分",
+        witnessLabel: "证人：",
+        startInvestigate: "开始办案 →",
+        evidenceBag: "证据袋",
+        evidenceBagTitle: "🎒 专员证据袋",
+        emptyBag: "证据袋目前是空的。",
+        closeBtn: "关闭",
+        exitCase: "离开案件",
+        senGoalPrefix: "专注目标：",
+        readAloud: "🔊 念给我听",
+        step1: "1. 故事动画",
+        step2: "2. 任务简报",
+        step3: "3. 现场勘查",
+        step4: "4. 证人询问",
+        step5: "5. 法官审判",
+        step6: "6. 律法结算",
+        introAnimPill: "🎬 防贪前导故事动画",
+        slideCounter: "分镜",
+        skipAnim: "跳过动画 →",
+        nextSlide: "下一幕 →",
+        goToBrief: "前往案件简报 →",
+        briefPill: "案件简报",
+        selectDiffTitle: "选择调查难度：",
+        diffEasyTitle: "🌱 简单模式（清晰引导・无倒数）",
+        diffEasyDesc: "线索家具标示清楚・无时间压力・适合新手与 SEN 模式",
+        diffHardTitle: "🔥 困难模式（多步骤查案＋双突发＋限时）",
+        diffHardDesc: "需先完成查案步骤＋中途触发突发事件＋干扰假证据更多",
+        rewatchAnim: "← 重看故事动画",
+        enterSceneBtn: "进入 2.5D 现场勘查 →",
+        hardStepsTitle: "📋 困难模式・多步骤查案程序：",
+        hardStep1: "搜集第 1 项线索",
+        hardStep2: "搜集第 2 项线索",
+        hardStep3: "打开证据袋核对",
+        sceneControlHint: "🖱 拖动小人或点击地面/家具移动 ｜ ⌨ WASD / 方向键",
+        hoverDefault: "指向家具查看名称",
+        hoverFurnPrefix: "家具：",
+        dirUp: "▲ 上", dirLeft: "◀ 左", dirDown: "▼ 下", dirRight: "▶ 右",
+        collectedCluesTitle: "🔍 已搜集线索",
+        noCluesYet: "尚未搜集线索，点击或拖动小人调查家具！",
+        inventoryTitle: "🗝 随身道具",
+        noItemsYet: "尚未取得特殊道具",
+        goToInterrogate: "前往证人询问室 →",
+        interrogatePill: "🗣 证人询问室",
+        replayVoice: "🔊 重播语音",
+        muteOff: "🔇 静音：关",
+        muteOn: "🔇 静音：开",
+        clickQuestionHint: "点击下方问题与证人交锋",
+        voiceIdle: "待命中",
+        voiceMuted: "已静音",
+        voiceUnsupported: "不支持语音",
+        voiceSpeaking: "播报中…",
+        voiceDone: "播报完成",
+        chooseQuestion: "选择提问：",
+        backToScene: "← 返回现场补搜",
+        goToCourt: "⚖ 提交证据并进入廉政法庭 →",
+        courtPill: "⚖ 廉政法庭・法官视角互动审判",
+        courtTitle: "审查疑点证据 → 选择对应律法条文",
+        courtSub: "逐步裁定・公正审理",
+        courtJudgeSpeech: "👨‍⚖️ 法官：请先逐一判定证据／疑点是否具有有效证明力，再选择适用的律法条文！",
+        courtStep1: "步骤一：判定证据／疑点效力",
+        courtStep2: "步骤二：选择适用的相关律法条文与审判裁定",
+        validEvidenceBtn: "⚖ 有效证据",
+        invalidEvidenceBtn: "✕ 无效／干扰",
+        foundInScene: "✓ 已在现场搜集",
+        notFoundInScene: "（未在现场搜集，法官视角亦可参考）",
+        backToInterrogate: "← 返回询问室",
+        submitVerdictBtn: "🔨 敲槌宣判并揭晓结果 →",
+        scoreTotal: "综合评分",
+        scoreLaw: "法条裁定",
+        scoreKey: "关键证据",
+        scoreClue: "勘查完整",
+        lawBoxTitle: "📜 相关律法与违规说明",
+        prevBoxTitle: "🛡 防贪先于反贪：事前预防重点",
+        replayCase: "🔄 重玩本案",
+        otherCases: "📁 其他案件",
+        goAch: "🏅 勋章与记录",
+        goShop: "🛍 前往商店",
+        arrestSuccessTitle: "成功逮捕・依法究责",
+        arrestSuccessSub: "证据效力判定明确且适用法条正确，成功完成本次反贪任务！",
+        acquitTitle: "无罪释放（未达定罪条件）",
+        acquitSub: "本次未成功逮捕，但您仍获得参与奖励；请阅读下方律法与防贪解析。",
+        stampArrest: "成功逮捕",
+        stampAcquit: "无罪释放",
+        skipVerdictBtn: "略过动画，查看律法结算 →",
+        shopHeading: "🛍 廉政事务所商店",
+        shopSubDesc: "扩充侦探装扮、墙面挂画、办公室墙纸与地面家具，所有品项皆可试看或购买。",
+        balanceLabel: "余额",
+        shopTabOutfits: "👕 侦探装扮",
+        shopTabWallArt: "🖼 墙面挂画",
+        shopTabWallpaper: "🧱 办公室墙纸",
+        shopTabFurniture: "🪑 地面家具",
+        freeItem: "免费基本款",
+        btnTryOn: "👀 试穿",
+        btnWearing: "✓ 穿戴中",
+        btnWear: "穿戴",
+        btnBuy: "购买",
+        btnOwned: "✓ 已拥有",
+        btnInUse: "✓ 使用中",
+        btnMounted: "✓ 挂载中",
+        btnMount: "挂上墙面",
+        btnApply: "应用墙纸",
+        officeHeading: "🏢 巡视我的 2.5D 事务所",
+        officeSubDesc: "切换 1 楼调查大厅、2 楼廉政档案室或 2 楼侧厅防贪会议室，支持换墙纸与摆设。",
+        officeEditBtn: "🛠 布置模式",
+        officeDoneBtn: "✓ 完成布置",
+        wallpaperSelectLabel: "墙纸：",
+        officeEditHint: "🛠 布置模式：拖动家具调整本楼层位置，或从下方仓库「增加／收回」。",
+        resetLayoutBtn: "↺ 恢复默认",
+        officeNormalMoveHint: "🖱 按住拖动小人或点击地面走动 ｜ ⌨ WASD / 方向键",
+        currentFloorPrefix: "当前楼层：",
+        placedPrefix: "已摆设：",
+        warehouseTitle: "📦 本楼层家具仓库（增加／收回）",
+        storeInWarehouse: "收回仓库",
+        placeInRoom: "＋ 增加摆设",
+        achHeading: "🏅 专员勋章、6 阶称号与办案记录",
+        achSubDesc: "完成案件、困难模式与搜证即可解锁对应勋章与晋升称号！",
+        clearSaveBtn: "清除当前存档",
+        rankPill: "🎖 专员阶级称号（6 阶・第3高阶解锁自定立绘）",
+        badgesWallTitle: "🏆 成就勋章墙（需达成对应条件解锁）",
+        unlockedTag: "（已解锁）",
+        lockedTag: "（未解锁）",
+        historyTitle: "📜 历史结案记录",
+        noHistoryYet: "暂无结案记录，前往「开始办案」挑战第一个任务吧！",
+        clueReadLabel: "📖 仔细阅读证据内容",
+        clueWaitBtn: "⏳ 请先阅读...",
+        clueConfirmBtn: "✓ 确认收入证据袋",
+        clueTagKey: "关键线索",
+        clueTagDecoy: "干扰疑点",
+        clueTagNormal: "一般线索",
+        settingsTitle: "⚙ 系统设置（语言・语音包・字体・SEN）",
+        settingsLang: "语言界面",
+        settingsVoice: "🎙 语音包选择",
+        settingsFont: "文字大小",
+        fontNormal: "标准 (100%)",
+        fontLarge: "放大 (115%)",
+        fontXLarge: "特大 (130%)",
+        doneBtn: "完成",
+        cancelBtn: "取消",
+        okBtn: "我知道了",
+        ttsLang: "zh-CN"
+      },
+      "en": {
+        docTitle: "Integrity Office 3.0 | Pixel Anti-Corruption Game",
+        brandTitle: "Integrity Office 3.0",
+        brandSub: "20 Cases · Multi-Floor Office · Custom Portrait · Voice Packs",
+        account: "Accounts",
+        settings: "Settings",
+        senOff: "🧩 SEN: OFF",
+        senOn: "🧩 SEN: ON",
+        senActiveTag: "🧩 SEN Focus Assist Active",
+        backHome: "← Home",
+        coinsLabel: "Coins",
+        repLabel: "Reputation",
+        badgesLabel: "Badges",
+        bannerTag1: "Prevention First",
+        bannerTag2: "20 Cases · Multi-Floor Office",
+        welcomeTitle: "Integrity Office 3.0: Pixel Mystery",
+        welcomeDesc: "Solve 20 anti-corruption and prevention cases, tackle multi-step hard mode twists, tour floors & rooms, and customize your portrait at Rank 3+!",
+        actionTitle: "🕹 Investigator Menu",
+        actionDesc: "Start a case, check badges & ranks, visit the shop, or tour floors.",
+        startCase: "🕵 Cases (20)",
+        startCaseSub: "5 Categories · 20 Full Cases",
+        shop: "🛍 Office Shop",
+        shopSub: "Outfits · Art · Wallpapers · Gear",
+        office: "🏢 My Office (1F/2F)",
+        officeSub: "1F · 2F · Meeting Room · Walls",
+        ach: "🏅 Badges & Rank",
+        achSub: "6 Ranks · 8 Badges · History",
+        homeTipTitle: "💡 Core Principle (Prevention First)",
+        homeTipDesc: "Transparent procedures, conflict-of-interest declarations, and refusing improper benefits stop corruption before it starts.",
+        portraitBadge: "Portrait",
+        goProfileBtn: "Accounts / Custom Portrait",
+        rankPrefix: "Rank: ",
+        defaultPlayerName: "Agent One",
+        accHeading: "🪪 Investigator Profiles & Save Slots",
+        accSub: "Manage multiple independent save slots, appearance, and unlock portrait customization at Gold Agent (3rd highest rank).",
+        portraitPreview: "Portrait Preview",
+        profileFormTitle: "Create / Update Profile",
+        profileNameLabel: "Agent Name / Callsign",
+        genderLabel: "Appearance",
+        genderMale: "♂ Male Agent",
+        genderFemale: "♀ Female Agent",
+        btnNewSlot: "＋ Save as New Slot",
+        btnSaveProfile: "✓ Save Current Profile",
+        customPortraitTitle: "🎨 Custom Portrait Workshop",
+        customPortraitDesc: "Reach Gold Agent (Rank 3+) to freely mix 5 hairstyles, 5 expressions, and 4 poses!",
+        customPortraitUnlocked: "✓ Portrait Customization Unlocked",
+        customPortraitLocked: "Requires Gold Agent (160+ Rep)",
+        hairLabel: "1. Hairstyle (5)",
+        exprLabel: "2. Expression (5)",
+        poseLabel: "3. Pose (4)",
+        slotListTitle: "Saved Slots (Click to Switch)",
+        slotInUse: "(Active)",
+        btnSwitch: "Switch",
+        btnDelete: "Delete",
+        casesHeading: "📁 Integrity Case Files (20 Cases)",
+        casesSub: "Covering public works, procurement, campus & academia, finance, and prevention systems.",
+        catAll: "All (20)",
+        catEng: "Engineering (4)",
+        catProc: "Procurement (4)",
+        catCampus: "Campus (4)",
+        catFin: "Finance (4)",
+        catPrev: "Prevention (4)",
+        bestScore: "Best",
+        notPlayed: "Unplayed",
+        pointsUnit: "pts",
+        witnessLabel: "Witness: ",
+        startInvestigate: "Investigate →",
+        evidenceBag: "Evidence",
+        evidenceBagTitle: "🎒 Evidence Bag",
+        emptyBag: "Your evidence bag is empty.",
+        closeBtn: "Close",
+        exitCase: "Exit Case",
+        senGoalPrefix: "Focus Goal: ",
+        readAloud: "🔊 Read Aloud",
+        step1: "1. Story Intro",
+        step2: "2. Briefing",
+        step3: "3. Scene Search",
+        step4: "4. Interrogation",
+        step5: "5. Courtroom",
+        step6: "6. Verdict",
+        introAnimPill: "🎬 Prevention Story Intro",
+        slideCounter: "Scene",
+        skipAnim: "Skip Intro →",
+        nextSlide: "Next Scene →",
+        goToBrief: "Go to Briefing →",
+        briefPill: "Case Briefing",
+        selectDiffTitle: "Select Difficulty:",
+        diffEasyTitle: "🌱 Easy Mode (Guided · No Timer)",
+        diffEasyDesc: "Clear clue highlights, no time limit, ideal for beginners & SEN mode.",
+        diffHardTitle: "🔥 Hard Mode (Multi-Step · Twists · Timed)",
+        diffHardDesc: "Complete checklist steps, handle mid-game audits, and spot decoys.",
+        rewatchAnim: "← Rewatch Story",
+        enterSceneBtn: "Enter 2.5D Crime Scene →",
+        hardStepsTitle: "📋 Hard Mode Checklist:",
+        hardStep1: "Find Clue 1",
+        hardStep2: "Find Clue 2",
+        hardStep3: "Check Evidence Bag",
+        sceneControlHint: "🖱 Drag agent or click floor/furniture · ⌨ WASD / Arrows",
+        hoverDefault: "Hover furniture to inspect",
+        hoverFurnPrefix: "Item: ",
+        dirUp: "▲ Up", dirLeft: "◀ Left", dirDown: "▼ Down", dirRight: "▶ Right",
+        collectedCluesTitle: "🔍 Collected Clues",
+        noCluesYet: "No clues yet. Click or drag your agent to inspect furniture!",
+        inventoryTitle: "🗝 Key Items",
+        noItemsYet: "No special items yet",
+        goToInterrogate: "Go to Interrogation →",
+        interrogatePill: "🗣 Interrogation Room",
+        replayVoice: "🔊 Replay Voice",
+        muteOff: "🔇 Mute: OFF",
+        muteOn: "🔇 Mute: ON",
+        clickQuestionHint: "Select a question below to confront the witness",
+        voiceIdle: "Ready",
+        voiceMuted: "Muted",
+        voiceUnsupported: "Voice N/A",
+        voiceSpeaking: "Speaking...",
+        voiceDone: "Done",
+        chooseQuestion: "Choose Question:",
+        backToScene: "← Back to Scene",
+        goToCourt: "⚖ Submit Evidence & Enter Court →",
+        courtPill: "⚖ Integrity Court · Judge View",
+        courtTitle: "Evaluate Evidence → Select Applicable Law",
+        courtSub: "Fair Trial · Step by Step",
+        courtJudgeSpeech: "👨‍⚖️ Judge: First determine whether each piece of evidence is valid, then choose the applicable legal ruling.",
+        courtStep1: "Step 1: Evaluate Evidence Validity",
+        courtStep2: "Step 2: Select Applicable Law & Verdict",
+        validEvidenceBtn: "⚖ Valid",
+        invalidEvidenceBtn: "✕ Invalid / Decoy",
+        foundInScene: "✓ Collected in scene",
+        notFoundInScene: "(Not collected in scene; reviewable in court)",
+        backToInterrogate: "← Back to Interrogation",
+        submitVerdictBtn: "🔨 Deliver Verdict →",
+        scoreTotal: "Total Score",
+        scoreLaw: "Legal Ruling",
+        scoreKey: "Key Evidence",
+        scoreClue: "Investigation",
+        lawBoxTitle: "📜 Legal & Violation Summary",
+        prevBoxTitle: "🛡 Prevention First: Key Takeaways",
+        replayCase: "🔄 Replay Case",
+        otherCases: "📁 Other Cases",
+        goAch: "🏅 Badges & Rank",
+        goShop: "🛍 Visit Shop",
+        arrestSuccessTitle: "Arrest Successful",
+        arrestSuccessSub: "Clear evidence evaluation and correct legal ruling!",
+        acquitTitle: "Acquitted (Insufficient Grounds)",
+        acquitSub: "No arrest this time, but you still earned participation rewards. Review the legal summary below.",
+        stampArrest: "ARRESTED",
+        stampAcquit: "ACQUITTED",
+        skipVerdictBtn: "Skip Animation →",
+        shopHeading: "🛍 Integrity Office Shop",
+        shopSubDesc: "Expand your outfits, wall art, wallpapers, and furniture.",
+        balanceLabel: "Balance",
+        shopTabOutfits: "👕 Outfits",
+        shopTabWallArt: "🖼 Wall Art",
+        shopTabWallpaper: "🧱 Wallpapers",
+        shopTabFurniture: "🪑 Furniture",
+        freeItem: "Free Default",
+        btnTryOn: "👀 Try On",
+        btnWearing: "✓ Equipped",
+        btnWear: "Equip",
+        btnBuy: "Buy",
+        btnOwned: "✓ Owned",
+        btnInUse: "✓ Active",
+        btnMounted: "✓ Mounted",
+        btnMount: "Mount Art",
+        btnApply: "Apply",
+        officeHeading: "🏢 Tour My 2.5D Office",
+        officeSubDesc: "Switch between 1F Lobby, 2F Archives, and the Meeting Room.",
+        officeEditBtn: "🛠 Edit Layout",
+        officeDoneBtn: "✓ Done Editing",
+        wallpaperSelectLabel: "Wallpaper: ",
+        officeEditHint: "🛠 Drag furniture to arrange this floor, or toggle items in the warehouse below.",
+        resetLayoutBtn: "↺ Reset Default",
+        officeNormalMoveHint: "🖱 Drag agent or click floor to walk · ⌨ WASD / Arrows",
+        currentFloorPrefix: "Current Floor: ",
+        placedPrefix: "Placed: ",
+        warehouseTitle: "📦 Floor Furniture Warehouse",
+        storeInWarehouse: "Store",
+        placeInRoom: "＋ Place",
+        achHeading: "🏅 Badges, 6 Ranks & Case History",
+        achSubDesc: "Complete cases, hard mode, and investigations to unlock badges and rank up!",
+        clearSaveBtn: "Reset Current Slot",
+        rankPill: "🎖 Agent Ranks (6 Tiers · Custom Portrait at Rank 3+)",
+        badgesWallTitle: "🏆 Achievement Badges",
+        unlockedTag: "(Unlocked)",
+        lockedTag: "(Locked)",
+        historyTitle: "📜 Case History",
+        noHistoryYet: "No completed cases yet. Start your first case!",
+        clueReadLabel: "📖 Read evidence carefully",
+        clueWaitBtn: "⏳ Please read...",
+        clueConfirmBtn: "✓ Add to Evidence Bag",
+        clueTagKey: "Key Clue",
+        clueTagDecoy: "Decoy",
+        clueTagNormal: "Clue",
+        settingsTitle: "⚙ Settings (Language · Voice · Font · SEN)",
+        settingsLang: "Language",
+        settingsVoice: "🎙 Voice Pack",
+        settingsFont: "Font Size",
+        fontNormal: "Standard (100%)",
+        fontLarge: "Large (115%)",
+        fontXLarge: "Extra Large (130%)",
+        doneBtn: "Done",
+        cancelBtn: "Cancel",
+        okBtn: "Got it",
+        ttsLang: "en-US"
+      },
+      "pt": {
+        docTitle: "Gabinete de Integridade 3.0 | Jogo Pixel",
+        brandTitle: "Gabinete de Integridade 3.0",
+        brandSub: "20 Casos · Vários Pisos · Retrato Personalizado · Vozes",
+        account: "Perfis",
+        settings: "Definições",
+        senOff: "🧩 SEN: DESL",
+        senOn: "🧩 SEN: LIG",
+        senActiveTag: "🧩 Modo de Foco SEN Ativo",
+        backHome: "← Início",
+        coinsLabel: "Moedas",
+        repLabel: "Reputação",
+        badgesLabel: "Medalhas",
+        bannerTag1: "Prevenir Primeiro",
+        bannerTag2: "20 Casos · Escritório em Pisos",
+        welcomeTitle: "Gabinete de Integridade 3.0: Mistério Pixel",
+        welcomeDesc: "Investigue 20 casos, enfrente desafios no modo difícil, explore pisos e salas e personalize o retrato a partir do 3.º escalão superior!",
+        actionTitle: "🕹 Menu do Investigador",
+        actionDesc: "Inicie um caso, veja medalhas e patentes, visite a loja ou os pisos.",
+        startCase: "🕵 Casos (20)",
+        startCaseSub: "5 Áreas · 20 Casos Completos",
+        shop: "🛍 Loja",
+        shopSub: "Fardas · Quadros · Papéis · Móveis",
+        office: "🏢 Escritório (1.º/2.º)",
+        officeSub: "1.º · 2.º · Reuniões · Paredes",
+        ach: "🏅 Medalhas e Patente",
+        achSub: "6 Patentes · 8 Medalhas · Histórico",
+        homeTipTitle: "💡 Conceito Central (Prevenir Primeiro)",
+        homeTipDesc: "Transparência, declaração de interesses e recusa de benefícios indevidos evitam a corrupção na origem.",
+        portraitBadge: "Retrato",
+        goProfileBtn: "Perfis / Retrato Personalizado",
+        rankPrefix: "Patente: ",
+        defaultPlayerName: "Agente Um",
+        accHeading: "🪪 Perfis e Espaços de Gravação",
+        accSub: "Gira vários perfis independentes e desbloqueie a personalização do retrato ao atingir Agente de Ouro.",
+        portraitPreview: "Pré-visualização do Retrato",
+        profileFormTitle: "Criar / Atualizar Perfil",
+        profileNameLabel: "Nome / Código do Agente",
+        genderLabel: "Aparência",
+        genderMale: "♂ Agente Masculino",
+        genderFemale: "♀ Agente Feminina",
+        btnNewSlot: "＋ Guardar Novo Perfil",
+        btnSaveProfile: "✓ Guardar Perfil Atual",
+        customPortraitTitle: "🎨 Oficina de Retrato Personalizado",
+        customPortraitDesc: "Atinja Agente de Ouro (160+ Reputação) para alternar 5 penteados, 5 expressões e 4 poses!",
+        customPortraitUnlocked: "✓ Personalização Desbloqueada",
+        customPortraitLocked: "Requer Agente de Ouro (160+ Rep)",
+        hairLabel: "1. Penteado (5)",
+        exprLabel: "2. Expressão (5)",
+        poseLabel: "3. Pose (4)",
+        slotListTitle: "Perfis Guardados (Clique para Mudar)",
+        slotInUse: "(Ativo)",
+        btnSwitch: "Mudar",
+        btnDelete: "Eliminar",
+        casesHeading: "📁 Casos de Integridade (20 Casos)",
+        casesSub: "Abrangendo obras públicas, compras, meio académico, finanças e prevenção.",
+        catAll: "Todos (20)",
+        catEng: "Engenharia (4)",
+        catProc: "Compras (4)",
+        catCampus: "Académico (4)",
+        catFin: "Finanças (4)",
+        catPrev: "Prevenção (4)",
+        bestScore: "Melhor",
+        notPlayed: "Por jogar",
+        pointsUnit: "pts",
+        witnessLabel: "Testemunha: ",
+        startInvestigate: "Investigar →",
+        evidenceBag: "Provas",
+        evidenceBagTitle: "🎒 Saco de Provas",
+        emptyBag: "O saco de provas está vazio.",
+        closeBtn: "Fechar",
+        exitCase: "Sair do Caso",
+        senGoalPrefix: "Objetivo: ",
+        readAloud: "🔊 Ler em Voz Alta",
+        step1: "1. Introdução",
+        step2: "2. Resumo",
+        step3: "3. Inspeção",
+        step4: "4. Interrogatório",
+        step5: "5. Tribunal",
+        step6: "6. Resultado",
+        introAnimPill: "🎬 Animação de Prevenção",
+        slideCounter: "Cena",
+        skipAnim: "Saltar →",
+        nextSlide: "Próxima Cena →",
+        goToBrief: "Ir para o Resumo →",
+        briefPill: "Resumo do Caso",
+        selectDiffTitle: "Escolha a Dificuldade:",
+        diffEasyTitle: "🌱 Modo Fácil (Guiado · Sem Tempo)",
+        diffEasyDesc: "Pistas bem visíveis, sem limite de tempo, ideal para iniciantes e SEN.",
+        diffHardTitle: "🔥 Modo Difícil (Passos · Imprevistos · Tempo)",
+        diffHardDesc: "Cumpra etapas, lide com auditorias inesperadas e evite pistas falsas.",
+        rewatchAnim: "← Rever História",
+        enterSceneBtn: "Entrar no Cenário 2.5D →",
+        hardStepsTitle: "📋 Etapas do Modo Difícil:",
+        hardStep1: "Encontrar Pista 1",
+        hardStep2: "Encontrar Pista 2",
+        hardStep3: "Verificar Saco de Provas",
+        sceneControlHint: "🖱 Arraste o agente ou clique no chão/móveis · ⌨ WASD / Setas",
+        hoverDefault: "Passe o rato sobre os móveis",
+        hoverFurnPrefix: "Móvel: ",
+        dirUp: "▲ Cima", dirLeft: "◀ Esq", dirDown: "▼ Baixo", dirRight: "▶ Dir",
+        collectedCluesTitle: "🔍 Pistas Recolhidas",
+        noCluesYet: "Ainda sem pistas. Clique ou arraste o agente!",
+        inventoryTitle: "🗝 Itens",
+        noItemsYet: "Sem itens especiais",
+        goToInterrogate: "Ir para Interrogatório →",
+        interrogatePill: "🗣 Sala de Interrogatório",
+        replayVoice: "🔊 Repetir Voz",
+        muteOff: "🔇 Silêncio: DESL",
+        muteOn: "🔇 Silêncio: LIG",
+        clickQuestionHint: "Clique numa pergunta abaixo",
+        voiceIdle: "Pronto",
+        voiceMuted: "Silenciado",
+        voiceUnsupported: "Sem voz",
+        voiceSpeaking: "A falar...",
+        voiceDone: "Concluído",
+        chooseQuestion: "Escolha a Pergunta:",
+        backToScene: "← Voltar ao Cenário",
+        goToCourt: "⚖ Ir para o Tribunal →",
+        courtPill: "⚖ Tribunal de Integridade",
+        courtTitle: "Avaliar Provas → Escolher Lei Aplicável",
+        courtSub: "Julgamento Justo",
+        courtJudgeSpeech: "👨‍⚖️ Juiz: Avalie primeiro se cada prova é válida e depois escolha a decisão legal.",
+        courtStep1: "Passo 1: Avaliar Validade das Provas",
+        courtStep2: "Passo 2: Escolher Lei e Veredicto",
+        validEvidenceBtn: "⚖ Prova Válida",
+        invalidEvidenceBtn: "✕ Inválida / Falsa",
+        foundInScene: "✓ Recolhida no local",
+        notFoundInScene: "(Não recolhida; pode rever aqui)",
+        backToInterrogate: "← Voltar",
+        submitVerdictBtn: "🔨 Proferir Veredicto →",
+        scoreTotal: "Pontuação",
+        scoreLaw: "Lei",
+        scoreKey: "Provas-Chave",
+        scoreClue: "Inspeção",
+        lawBoxTitle: "📜 Enquadramento Legal",
+        prevBoxTitle: "🛡 Prevenir Primeiro: Pontos-Chave",
+        replayCase: "🔄 Jogar Novamente",
+        otherCases: "📁 Outros Casos",
+        goAch: "🏅 Medalhas",
+        goShop: "🛍 Loja",
+        arrestSuccessTitle: "Detenção Bem-Sucedida",
+        arrestSuccessSub: "Avaliação de provas clara e enquadramento legal correto!",
+        acquitTitle: "Absolvido (Provas Insuficientes)",
+        acquitSub: "Não houve detenção desta vez, mas ganhou recompensa de participação.",
+        stampArrest: "DETIDO",
+        stampAcquit: "ABSOLVIDO",
+        skipVerdictBtn: "Saltar Animação →",
+        shopHeading: "🛍 Loja do Gabinete",
+        shopSubDesc: "Adquira fardas, quadros, papéis de parede e móveis.",
+        balanceLabel: "Saldo",
+        shopTabOutfits: "👕 Fardas",
+        shopTabWallArt: "🖼 Quadros",
+        shopTabWallpaper: "🧱 Papéis de Parede",
+        shopTabFurniture: "🪑 Móveis",
+        freeItem: "Gratuito",
+        btnTryOn: "👀 Experimentar",
+        btnWearing: "✓ A usar",
+        btnWear: "Usar",
+        btnBuy: "Comprar",
+        btnOwned: "✓ Adquirido",
+        btnInUse: "✓ Em uso",
+        btnMounted: "✓ Pendurado",
+        btnMount: "Pendurar",
+        btnApply: "Aplicar",
+        officeHeading: "🏢 Visitar o Meu Escritório 2.5D",
+        officeSubDesc: "Alterne entre o 1.º Piso, 2.º Piso (Arquivo) e Sala de Reuniões.",
+        officeEditBtn: "🛠 Editar Layout",
+        officeDoneBtn: "✓ Concluir",
+        wallpaperSelectLabel: "Parede: ",
+        officeEditHint: "🛠 Arraste os móveis ou adicione/guarde no armazém abaixo.",
+        resetLayoutBtn: "↺ Repor Padrão",
+        officeNormalMoveHint: "🖱 Arraste o agente ou clique no chão · ⌨ WASD / Setas",
+        currentFloorPrefix: "Piso Atual: ",
+        placedPrefix: "Colocados: ",
+        warehouseTitle: "📦 Armazém de Móveis",
+        storeInWarehouse: "Guardar",
+        placeInRoom: "＋ Colocar",
+        achHeading: "🏅 Medalhas, 6 Patentes e Histórico",
+        achSubDesc: "Conclua casos e investigações para desbloquear medalhas e subir de patente!",
+        clearSaveBtn: "Repor Perfil Atual",
+        rankPill: "🎖 Patentes (6 Escalões · Retrato no 3.º Superior)",
+        badgesWallTitle: "🏆 Mural de Medalhas",
+        unlockedTag: "(Desbloqueada)",
+        lockedTag: "(Bloqueada)",
+        historyTitle: "📜 Histórico de Casos",
+        noHistoryYet: "Ainda sem casos concluídos. Comece o seu primeiro caso!",
+        clueReadLabel: "📖 Leia a prova com atenção",
+        clueWaitBtn: "⏳ Por favor leia...",
+        clueConfirmBtn: "✓ Adicionar ao Saco de Provas",
+        clueTagKey: "Pista-Chave",
+        clueTagDecoy: "Falsa",
+        clueTagNormal: "Pista",
+        settingsTitle: "⚙ Definições (Idioma · Voz · Letra · SEN)",
+        settingsLang: "Idioma",
+        settingsVoice: "🎙 Pacote de Voz",
+        settingsFont: "Tamanho da Letra",
+        fontNormal: "Padrão (100%)",
+        fontLarge: "Grande (115%)",
+        fontXLarge: "Extra Grande (130%)",
+        doneBtn: "Concluir",
+        cancelBtn: "Cancelar",
+        okBtn: "Entendi",
+        ttsLang: "pt-PT"
+      }
+    };
+
+    const PORTRAIT_CUSTOM_UNLOCK_INDEX = 3;
+    const RANKS = [
+      { id: "r1", minRep: 0, icon: "🪪", title: { "zh-Hant": "實習專員", "zh-Hans": "实习专员", "en": "Trainee", "pt": "Estagiário" } },
+      { id: "r2", minRep: 40, icon: "🔍", title: { "zh-Hant": "初級調查員", "zh-Hans": "初级调查员", "en": "Junior Agent", "pt": "Agente Júnior" } },
+      { id: "r3", minRep: 90, icon: "🛡", title: { "zh-Hant": "正式調查員", "zh-Hans": "正式调查员", "en": "Field Agent", "pt": "Agente" } },
+      { id: "r4", minRep: 160, icon: "⭐", title: { "zh-Hant": "黃金專員", "zh-Hans": "黄金专员", "en": "Gold Agent", "pt": "Agente de Ouro" } },
+      { id: "r5", minRep: 260, icon: "🎖", title: { "zh-Hant": "首席督察", "zh-Hans": "首席督察", "en": "Chief Inspector", "pt": "Inspetor-Chefe" } },
+      { id: "r6", minRep: 400, icon: "👑", title: { "zh-Hant": "廉政署長", "zh-Hans": "廉政署长", "en": "Director", "pt": "Diretor" } }
+    ];
+
+    const HAIR_STYLES_MALE = [
+      { id: "classic", name: { "zh-Hant": "經典短髮", "zh-Hans": "经典短发", "en": "Classic Short", "pt": "Curto Clássico" } },
+      { id: "side_part", name: { "zh-Hant": "旁分紳士", "zh-Hans": "旁分绅士", "en": "Side Part", "pt": "Risca ao Lado" } },
+      { id: "spiky", name: { "zh-Hant": "精神短刺", "zh-Hans": "精神短刺", "en": "Spiky", "pt": "Espetado" } },
+      { id: "slick_back", name: { "zh-Hant": "俐落背頭", "zh-Hans": "利落背头", "en": "Slick Back", "pt": "Penteado para Trás" } },
+      { id: "crew_cut", name: { "zh-Hant": "幹練平頭", "zh-Hans": "干练平头", "en": "Crew Cut", "pt": "Corte Militar" } }
+    ];
+
+    const HAIR_STYLES_FEMALE = [
+      { id: "bob_cut", name: { "zh-Hant": "齊肩短髮", "zh-Hans": "齐肩短发", "en": "Bob Cut", "pt": "Corte Bob" } },
+      { id: "ponytail", name: { "zh-Hant": "高馬尾", "zh-Hans": "高马尾", "en": "Ponytail", "pt": "Rabo de Cavalo" } },
+      { id: "long_wave", name: { "zh-Hant": "優雅長捲髮", "zh-Hans": "优雅长卷发", "en": "Long Wave", "pt": "Ondulado Longo" } },
+      { id: "twin_bun", name: { "zh-Hant": "雙髮髻", "zh-Hans": "双发髻", "en": "Twin Buns", "pt": "Dois Coques" } },
+      { id: "side_braid", name: { "zh-Hant": "側邊麻花辮", "zh-Hans": "侧边麻花辫", "en": "Side Braid", "pt": "Trança Lateral" } }
+    ];
+
+    const EXPRESSIONS_MALE = [
+      { id: "calm", name: { "zh-Hant": "沉穩冷靜", "zh-Hans": "沉稳冷静", "en": "Calm", "pt": "Calmo" } },
+      { id: "serious", name: { "zh-Hant": "威嚴嚴肅", "zh-Hans": "威严严肃", "en": "Stern", "pt": "Severo" } },
+      { id: "determined", name: { "zh-Hant": "剛毅堅定", "zh-Hans": "刚毅坚定", "en": "Determined", "pt": "Determinado" } },
+      { id: "surprised", name: { "zh-Hant": "警覺驚訝", "zh-Hans": "警觉惊讶", "en": "Alert", "pt": "Alerta" } },
+      { id: "smile", name: { "zh-Hant": "自信微笑", "zh-Hans": "自信微笑", "en": "Confident", "pt": "Confiante" } }
+    ];
+
+    const EXPRESSIONS_FEMALE = [
+      { id: "calm", name: { "zh-Hant": "溫柔淡定", "zh-Hans": "温柔淡定", "en": "Gentle", "pt": "Gentil" } },
+      { id: "serious", name: { "zh-Hant": "敏銳嚴肅", "zh-Hans": "敏锐严肃", "en": "Sharp", "pt": "Perspicaz" } },
+      { id: "determined", name: { "zh-Hant": "堅毅專注", "zh-Hans": "坚毅专注", "en": "Focused", "pt": "Focada" } },
+      { id: "surprised", name: { "zh-Hant": "驚訝靈動", "zh-Hans": "惊讶灵动", "en": "Surprised", "pt": "Surpresa" } },
+      { id: "smile", name: { "zh-Hant": "親切微笑", "zh-Hans": "亲切微笑", "en": "Sweet Smile", "pt": "Sorriso" } }
+    ];
+
+    const POSES_MALE = [
+      { id: "stand", name: { "zh-Hant": "挺拔立正", "zh-Hans": "挺拔立正", "en": "Stand Tall", "pt": "Sentido" } },
+      { id: "arms_cross", name: { "zh-Hant": "沉思抱胸", "zh-Hans": "沉思抱胸", "en": "Arms Crossed", "pt": "Braços Cruzados" } },
+      { id: "point_clue", name: { "zh-Hant": "犀利指證", "zh-Hans": "犀利指证", "en": "Point Out", "pt": "Apontar" } },
+      { id: "salute", name: { "zh-Hant": "標準敬禮", "zh-Hans": "标准敬礼", "en": "Salute", "pt": "Saudação" } }
+    ];
+
+    const POSES_FEMALE = [
+      { id: "stand", name: { "zh-Hant": "優雅站姿", "zh-Hans": "优雅站姿", "en": "Graceful", "pt": "Elegante" } },
+      { id: "arms_cross", name: { "zh-Hant": "從容抱胸", "zh-Hans": "从容抱胸", "en": "Poised", "pt": "Confiante" } },
+      { id: "point_clue", name: { "zh-Hant": "靈巧指證", "zh-Hans": "灵巧指证", "en": "Indicate", "pt": "Indicar" } },
+      { id: "salute", name: { "zh-Hant": "俐落敬禮", "zh-Hans": "利落敬礼", "en": "Crisp Salute", "pt": "Saudação" } }
+    ];
+
+    function getGenderPortraitOptions(gender) {
+      const isF = gender === "female";
+      return {
+        hairs: isF ? HAIR_STYLES_FEMALE : HAIR_STYLES_MALE,
+        exprs: isF ? EXPRESSIONS_FEMALE : EXPRESSIONS_MALE,
+        poses: isF ? POSES_FEMALE : POSES_MALE
+      };
+    }
+
+    const BADGES = [
+      { id: "first_case", name: { "zh-Hant": "廉政新星", "zh-Hans": "廉政新星", "en": "Rising Star", "pt": "Estrela Nascente" }, desc: { "zh-Hant": "完成任意 1 個案件的審判與結算。", "zh-Hans": "完成任意 1 个案件的审判与结算。", "en": "Complete 1 case trial.", "pt": "Conclua 1 caso." }, icon: "🌟" },
+      { id: "five_cases", name: { "zh-Hant": "資深辦案手", "zh-Hans": "资深办案手", "en": "Veteran Agent", "pt": "Agente Veterano" }, desc: { "zh-Hant": "累計完成 5 場案件調查與審判。", "zh-Hans": "累计完成 5 场案件调查与审判。", "en": "Complete 5 cases.", "pt": "Conclua 5 casos." }, icon: "📁" },
+      { id: "ten_cases", name: { "zh-Hant": "反貪幹將", "zh-Hans": "反贪干将", "en": "Top Enforcer", "pt": "Especialista" }, desc: { "zh-Hant": "累計完成 10 場案件調查與審判。", "zh-Hans": "累计完成 10 场案件调查与审判。", "en": "Complete 10 cases.", "pt": "Conclua 10 casos." }, icon: "🛡" },
+      { id: "sharp_eye", name: { "zh-Hant": "火眼金睛", "zh-Hans": "火眼金睛", "en": "Sharp Eye", "pt": "Olho de Águia" }, desc: { "zh-Hant": "單案蒐集 3 項以上線索（含 2 項關鍵線索）。", "zh-Hans": "单案搜集 3 项以上线索（含 2 项关键线索）。", "en": "Collect 3+ clues (2 key) in one case.", "pt": "Recolha 3+ pistas (2 chaves) num caso." }, icon: "🔍" },
+      { id: "judge_fair", name: { "zh-Hant": "公正法眼", "zh-Hans": "公正法眼", "en": "Fair Judge", "pt": "Justiça Cega" }, desc: { "zh-Hant": "審判時證據準確率 100% 且選對法條。", "zh-Hans": "审判时证据准确率 100% 且选对法条。", "en": "100% evidence accuracy and right law.", "pt": "100% de acerto nas provas e lei." }, icon: "⚖" },
+      { id: "prevention_master", name: { "zh-Hant": "防貪先鋒", "zh-Hans": "防贪先锋", "en": "Prevention Hero", "pt": "Pioneiro da Prevenção" }, desc: { "zh-Hant": "完整看完防貪故事動畫（3/3 分鏡）。", "zh-Hans": "完整看完防贪故事动画（3/3 分镜）。", "en": "Watch all 3 story intro slides.", "pt": "Veja as 3 cenas da história." }, icon: "💡" },
+      { id: "decorator", name: { "zh-Hant": "事務所主理人", "zh-Hans": "事务所主理人", "en": "Interior Lead", "pt": "Decorador" }, desc: { "zh-Hant": "在商店購買新裝扮、掛畫、牆紙或家具。", "zh-Hans": "在商店购买新装扮、挂画、墙纸或家具。", "en": "Purchase an item in the shop.", "pt": "Compre um item na loja." }, icon: "🪑" },
+      { id: "hard_challenger", name: { "zh-Hant": "逆境專員", "zh-Hans": "逆境专员", "en": "Hard Mode Ace", "pt": "Mestre do Desafio" }, desc: { "zh-Hant": "在困難模式下完成多步驟查案並結算。", "zh-Hans": "在困难模式下完成多步骤查案并结算。", "en": "Finish a case in Hard Mode.", "pt": "Conclua um caso no Modo Difícil." }, icon: "🔥" }
+    ];
+
+    const OUTFIT_ITEMS = [
+      { id: "trench_slate", name: { "zh-Hant": "深灰藍偵探風衣", "zh-Hans": "深灰蓝侦探风衣", "en": "Slate Trench", "pt": "Gabardina Azul" }, price: 0, desc: { "zh-Hant": "廉政事務所標準調查員風衣。", "zh-Hans": "廉政事务所标准调查员风衣。", "en": "Standard issue trench coat.", "pt": "Casaco padrão do gabinete." }, coat: "#3b4d61", coatDark: "#243140", accent: "#c4923b", tie: "#8c3b32", hat: false },
+      { id: "trench_walnut", name: { "zh-Hant": "胡桃木長風衣", "zh-Hans": "胡桃木长风衣", "en": "Walnut Coat", "pt": "Gabardina Nogueira" }, price: 100, desc: { "zh-Hant": "溫潤胡桃棕風衣，守正不阿。", "zh-Hans": "温润胡桃棕风衣，守正不阿。", "en": "Warm walnut brown trench coat.", "pt": "Casaco castanho clássico." }, coat: "#7d5542", coatDark: "#4e3326", accent: "#edd08e", tie: "#283848", hat: false },
+      { id: "blazer_ivory", name: { "zh-Hant": "米白稽核套裝", "zh-Hans": "米白稽核套装", "en": "Ivory Blazer", "pt": "Fato Marfim" }, price: 150, desc: { "zh-Hant": "清爽米白服裝，專注查核。", "zh-Hans": "清爽米白服装，专注查核。", "en": "Crisp ivory blazer for audits.", "pt": "Fato elegante de auditoria." }, coat: "#d9ccb8", coatDark: "#a6967e", accent: "#c4923b", tie: "#6d4c41", hat: false },
+      { id: "detective_hat", name: { "zh-Hant": "資深巡查風衣＋禮帽", "zh-Hans": "资深巡查风衣＋礼帽", "en": "Fedora & Coat", "pt": "Casaco e Chapéu" }, price: 220, desc: { "zh-Hant": "附帶復古偵探禮帽。", "zh-Hans": "附带复古侦探礼帽。", "en": "Classic detective fedora hat.", "pt": "Inclui chapéu clássico." }, coat: "#2c3e45", coatDark: "#192529", accent: "#e0b458", tie: "#9e2f2f", hat: true },
+      { id: "inspector_coat", name: { "zh-Hant": "首席督察大衣", "zh-Hans": "首席督察大衣", "en": "Inspector Coat", "pt": "Sobretudo Inspetor" }, price: 280, desc: { "zh-Hant": "金色肩章設計，象徵嚴謹查察。", "zh-Hans": "金色肩章设计，象征严谨查察。", "en": "Gold epaulets for senior leads.", "pt": "Dragonas douradas de liderança." }, coat: "#2b3648", coatDark: "#171e29", accent: "#e6be6a", tie: "#b53636", hat: false },
+      { id: "advisor_suit", name: { "zh-Hant": "防貪顧問西裝", "zh-Hans": "防贪顾问西装", "en": "Advisor Suit", "pt": "Fato Consultor" }, price: 240, desc: { "zh-Hant": "適合出席防貪宣導會議。", "zh-Hans": "适合出席防贪宣导会议。", "en": "Suited for prevention seminars.", "pt": "Ideal para conferências." }, coat: "#52433c", coatDark: "#302622", accent: "#d4a64a", tie: "#3b6e5c", hat: false }
+    ];
+
+    const WALL_ART_ITEMS = [
+      { id: "art_city_night", name: { "zh-Hant": "城市夜景掛畫", "zh-Hans": "城市夜景挂画", "en": "City Night Art", "pt": "Noite na Cidade" }, price: 95, desc: { "zh-Hant": "璀璨夜色像素掛畫。", "zh-Hans": "璀璨夜色像素挂画。", "en": "Pixel art city skyline at night.", "pt": "Quadro pixel da cidade à noite." }, theme: "city" },
+      { id: "art_scales_justice", name: { "zh-Hant": "正義天平掛畫", "zh-Hans": "正义天平挂画", "en": "Scales of Justice", "pt": "Balança da Justiça" }, price: 120, desc: { "zh-Hant": "象徵公平正義與防貪守則。", "zh-Hans": "象征公平正义与防贪守则。", "en": "Symbol of fairness and integrity.", "pt": "Símbolo de imparcialidade." }, theme: "scales" },
+      { id: "art_harbor_dawn", name: { "zh-Hant": "海港晨曦油畫", "zh-Hans": "海港晨曦油画", "en": "Harbor Dawn", "pt": "Amanhecer no Porto" }, price: 135, desc: { "zh-Hant": "平靜海港寓意清廉明朗。", "zh-Hans": "平静海港寓意清廉明朗。", "en": "Calm harbor at dawn.", "pt": "Porto calmo ao amanhecer." }, theme: "harbor" },
+      { id: "art_prevention_scroll", name: { "zh-Hant": "防貪先於反貪匾額", "zh-Hans": "防贪先于反贪匾额", "en": "Prevention Plaque", "pt": "Placa Prevenção" }, price: 150, desc: { "zh-Hant": "提醒團隊事前預防與把關。", "zh-Hans": "提醒团队事前预防与把关。", "en": "Reminder of prevention first.", "pt": "Lembrete de prevenção." }, theme: "shield" }
+    ];
+
+    const WALLPAPER_ITEMS = [
+      { id: "wall_warm_cream", name: { "zh-Hant": "溫潤奶茶牆紙", "zh-Hans": "温润奶茶墙纸", "en": "Warm Milk Tea", "pt": "Creme Suave" }, price: 0, desc: { "zh-Hant": "柔和米奶茶色牆面。", "zh-Hans": "柔和米奶茶色墙面。", "en": "Soft warm cream walls.", "pt": "Paredes em tom creme." }, wallColor: "#dfd1bf", trimColor: "#6d4c41" },
+      { id: "wall_sage_mint", name: { "zh-Hant": "鼠尾草綠牆紙", "zh-Hans": "鼠尾草绿墙纸", "en": "Sage Green", "pt": "Verde Sálvia" }, price: 90, desc: { "zh-Hant": "低彩度草綠，沉澱專注。", "zh-Hans": "低彩度草绿，沉淀专注。", "en": "Calming sage green finish.", "pt": "Verde calmo e focado." }, wallColor: "#cfd9cc", trimColor: "#465e49" },
+      { id: "wall_steel_blue", name: { "zh-Hant": "霧藍檔案牆紙", "zh-Hans": "雾蓝档案墙纸", "en": "Mist Blue", "pt": "Azul Neblina" }, price: 110, desc: { "zh-Hant": "冷靜專業的調查室色調。", "zh-Hans": "冷静专业的调查室色调。", "en": "Cool professional blue.", "pt": "Azul profissional." }, wallColor: "#cad5e0", trimColor: "#384b5e" },
+      { id: "wall_walnut_wood", name: { "zh-Hant": "胡桃木格柵牆紙", "zh-Hans": "胡桃木格栅墙纸", "en": "Walnut Wood", "pt": "Madeira Nogueira" }, price: 140, desc: { "zh-Hant": "復古木質格柵牆面。", "zh-Hans": "复古木质格栅墙面。", "en": "Vintage walnut wood panel.", "pt": "Painel clássico de madeira." }, wallColor: "#c7ad91", trimColor: "#4a3022" }
+    ];
+
+    const BASE_FURNITURE_LAYOUT = [
+      { id: "bookshelf", type: "bookshelf", name: { "zh-Hant": "胡桃木書櫃", "zh-Hans": "胡桃木书柜", "en": "Bookshelf", "pt": "Estante" }, x: 35, y: 125, w: 96, h: 112 },
+      { id: "blinds", type: "blinds", name: { "zh-Hant": "百葉窗", "zh-Hans": "百叶窗", "en": "Blinds", "pt": "Estores" }, x: 210, y: 55, w: 155, h: 98 },
+      { id: "painting", type: "painting", name: { "zh-Hant": "夜景掛畫", "zh-Hans": "夜景挂画", "en": "Wall Art", "pt": "Quadro" }, x: 430, y: 66, w: 130, h: 80 },
+      { id: "cabinet", type: "cabinet", name: { "zh-Hant": "檔案鐵櫃", "zh-Hans": "档案铁柜", "en": "File Cabinet", "pt": "Arquivo" }, x: 615, y: 125, w: 78, h: 112 },
+      { id: "safe", type: "safe", name: { "zh-Hant": "角落保險箱", "zh-Hans": "角落保险箱", "en": "Safe", "pt": "Cofre" }, x: 705, y: 162, w: 66, h: 74 },
+      { id: "computer", type: "computer", name: { "zh-Hant": "雙螢幕電腦", "zh-Hans": "双屏幕电脑", "en": "Dual Monitor", "pt": "Computador" }, x: 165, y: 218, w: 145, h: 72 },
+      { id: "sofa", type: "sofa", name: { "zh-Hant": "皮質沙發", "zh-Hans": "皮质沙发", "en": "Sofa", "pt": "Sofá" }, x: 470, y: 278, w: 155, h: 76 },
+      { id: "table", type: "table", name: { "zh-Hant": "玻璃茶几", "zh-Hans": "玻璃茶几", "en": "Coffee Table", "pt": "Mesa" }, x: 492, y: 374, w: 112, h: 52 },
+      { id: "trash", type: "trash", name: { "zh-Hant": "垃圾桶", "zh-Hans": "垃圾桶", "en": "Trash Bin", "pt": "Caixote" }, x: 352, y: 222, w: 38, h: 46 },
+      { id: "plant", type: "plant", name: { "zh-Hant": "繁茂盆栽", "zh-Hans": "繁茂盆栽", "en": "Plant", "pt": "Planta" }, x: 56, y: 330, w: 62, h: 92 },
+      { id: "lamp", type: "lamp", name: { "zh-Hant": "黃銅檯燈", "zh-Hans": "黄铜台灯", "en": "Brass Lamp", "pt": "Candeeiro" }, x: 280, y: 345, w: 40, h: 64 },
+      { id: "podium", type: "podium", name: { "zh-Hant": "宣導講台", "zh-Hans": "宣导讲台", "en": "Podium", "pt": "Púlpito" }, x: 655, y: 270, w: 76, h: 88 }
+    ];
+
+    const FURNITURE_SHOP_ITEMS = BASE_FURNITURE_LAYOUT.map((f, idx) => ({
+      id: "furn_" + f.id, type: f.type, name: f.name,
+      price: [90, 80, 95, 100, 140, 150, 120, 85, 50, 75, 85, 160][idx],
+      desc: f.name
+    }));
+
+    const VOICE_PACKS = [
+      { id: "auto_role", name: { "zh-Hant": "角色原聲（低沉男聲 / 細膩溫柔女聲）", "zh-Hans": "角色原声（低沉男声 / 细腻温柔女声）", "en": "Auto (Deep Male / Gentle High Female)", "pt": "Auto (Homem Grave / Mulher Suave)" }, pitch: null, rate: 0.94 },
+      { id: "deep_baritone", name: { "zh-Hant": "極低沉男聲包", "zh-Hans": "极低沉男声包", "en": "Deep Bass Male", "pt": "Voz Masculina Grave" }, pitch: 0.58, rate: 0.90 },
+      { id: "bright_alto", name: { "zh-Hant": "細膩溫柔尖銳女聲包", "zh-Hans": "细腻温柔尖锐女声包", "en": "Gentle High Female", "pt": "Voz Feminina Suave e Aguda" }, pitch: 1.52, rate: 0.96 },
+      { id: "sen_slow_clear", name: { "zh-Hant": "共融慢速清晰包（SEN）", "zh-Hans": "共融慢速清晰包（SEN）", "en": "Slow & Clear (SEN)", "pt": "Lenta e Clara (SEN)" }, pitch: 1.05, rate: 0.80 },
+      { id: "brisk_inspector", name: { "zh-Hant": "明快調查員包", "zh-Hans": "明快调查员包", "en": "Brisk Inspector", "pt": "Inspetor Rápido" }, pitch: 1.0, rate: 1.12 }
+    ];
+
+    const FLOOR_NAMES = {
+      f1: { "zh-Hant": "1樓・調查大廳", "zh-Hans": "1楼・调查大厅", "en": "1F · Lobby", "pt": "1.º · Átrio" },
+      f2: { "zh-Hant": "2樓・廉政檔案室", "zh-Hans": "2楼・廉政档案室", "en": "2F · Archives", "pt": "2.º · Arquivo" },
+      f3: { "zh-Hant": "2樓側廳・防貪會議室", "zh-Hans": "2楼侧厅・防贪会议室", "en": "2F · Meeting Room", "pt": "2.º · Reuniões" }
+    };
+
+    const CAT_NAMES = {
+      engineering: { "zh-Hant": "工程與審批", "zh-Hans": "工程与审批", "en": "Engineering", "pt": "Engenharia" },
+      procurement: { "zh-Hant": "採購與招標", "zh-Hans": "采购与招标", "en": "Procurement", "pt": "Compras" },
+      campus: { "zh-Hant": "校園與學術", "zh-Hans": "校园与学术", "en": "Campus", "pt": "Académico" },
+      finance: { "zh-Hant": "金融與企業", "zh-Hans": "金融与企业", "en": "Finance", "pt": "Finanças" },
+      prevention: { "zh-Hant": "行政與防貪", "zh-Hans": "行政与防贪", "en": "Prevention", "pt": "Prevenção" }
+    };
+
+    const CASE_TITLES = [
+      { id: "case001", code: "CASE 01", cat: "engineering", w: "chen_zhiming", coins: 140, rep: 30, title: { "zh-Hant": "地產商行賄與利益衝突案", "zh-Hans": "地产商行贿与利益冲突案", "en": "Real Estate Bribery Case", "pt": "Suborno Imobiliário" } },
+      { id: "case002", code: "CASE 02", cat: "engineering", w: "chen_zhiming", coins: 145, rep: 32, title: { "zh-Hant": "道路維修偷工減料驗收案", "zh-Hans": "道路维修偷工减料验收案", "en": "Road Work Inspection Fraud", "pt": "Fraude em Obras Viárias" } },
+      { id: "case003", code: "CASE 03", cat: "engineering", w: "lin_yaqi", coins: 150, rep: 34, title: { "zh-Hant": "違建拆除延宕與私下關說案", "zh-Hans": "违建拆除延宕与私下关说案", "en": "Delayed Enforcement Lobbying", "pt": "Atraso por Influência" } },
+      { id: "case004", code: "CASE 04", cat: "engineering", w: "chen_zhiming", coins: 155, rep: 35, title: { "zh-Hant": "建築執照加速通關紅包案", "zh-Hans": "建筑执照加速通关红包案", "en": "Fast-Track Permit Bribe", "pt": "Suborno em Licenças" } },
+      { id: "case005", code: "CASE 05", cat: "procurement", w: "lin_yaqi", coins: 140, rep: 30, title: { "zh-Hant": "社團採購收禮與不當款待案", "zh-Hans": "社团采购收礼与不当款待案", "en": "Procurement Gift & Hospitality", "pt": "Prendas em Compras" } },
+      { id: "case006", code: "CASE 06", cat: "procurement", w: "chen_zhiming", coins: 160, rep: 35, title: { "zh-Hant": "醫療器材採購回扣案", "zh-Hans": "医疗器材采购回扣案", "en": "Medical Equipment Kickback", "pt": "Comissão Ilegal Médica" } },
+      { id: "case007", code: "CASE 07", cat: "procurement", w: "lin_yaqi", coins: 165, rep: 36, title: { "zh-Hant": "圍標陪標與洩露底價案", "zh-Hans": "围标陪标与泄露底价案", "en": "Bid Rigging & Price Leak", "pt": "Conluio em Concursos" } },
+      { id: "case008", code: "CASE 08", cat: "procurement", w: "chen_zhiming", coins: 150, rep: 32, title: { "zh-Hant": "拆分採購規避審查案", "zh-Hans": "拆分采购规避审查案", "en": "Split Purchase Evasion", "pt": "Fracionamento de Compras" } },
+      { id: "case009", code: "CASE 09", cat: "campus", w: "lin_yaqi", coins: 170, rep: 40, title: { "zh-Hant": "博士生賄賂教授案", "zh-Hans": "博士生贿赂教授案", "en": "Academic Bribery Case", "pt": "Suborno Académico" } },
+      { id: "case010", code: "CASE 10", cat: "campus", w: "chen_zhiming", coins: 150, rep: 33, title: { "zh-Hant": "獎學金評選偏袒親友案", "zh-Hans": "奖学金评选偏袒亲友案", "en": "Scholarship Nepotism", "pt": "Favoritismo em Bolsas" } },
+      { id: "case011", code: "CASE 11", cat: "campus", w: "lin_yaqi", coins: 155, rep: 34, title: { "zh-Hant": "實驗室耗材私用與報帳不實案", "zh-Hans": "实验室耗材私用与报账不实案", "en": "Lab Supply Misuse", "pt": "Uso Indevido de Material" } },
+      { id: "case012", code: "CASE 12", cat: "campus", w: "chen_zhiming", coins: 160, rep: 35, title: { "zh-Hant": "校外場地租借私下收費案", "zh-Hans": "校外场地租借私下收费案", "en": "Unrecorded Venue Rental", "pt": "Aluguer Não Registado" } },
+      { id: "case013", code: "CASE 13", cat: "finance", w: "lin_yaqi", coins: 165, rep: 36, title: { "zh-Hant": "假發票虛報差旅與交際費案", "zh-Hans": "假发票虚报差旅与交际费案", "en": "Fake Expense Receipts", "pt": "Faturas Falsas" } },
+      { id: "case014", code: "CASE 14", cat: "finance", w: "chen_zhiming", coins: 175, rep: 38, title: { "zh-Hant": "內線消息與不當利益交換案", "zh-Hans": "内线消息与不当利益交换案", "en": "Insider Information Leak", "pt": "Informação Privilegiada" } },
+      { id: "case015", code: "CASE 15", cat: "finance", w: "lin_yaqi", coins: 170, rep: 37, title: { "zh-Hant": "補助款項浮報與重複請領案", "zh-Hans": "补助款项浮报与重复请领案", "en": "Double Grant Claim", "pt": "Duplicação de Subsídios" } },
+      { id: "case016", code: "CASE 16", cat: "finance", w: "chen_zhiming", coins: 180, rep: 40, title: { "zh-Hant": "顧問合約空轉與利益輸送案", "zh-Hans": "顾问合约空转与利益输送案", "en": "Shell Consulting Contract", "pt": "Consultoria Fictícia" } },
+      { id: "case017", code: "CASE 17", cat: "prevention", w: "lin_yaqi", coins: 165, rep: 36, title: { "zh-Hant": "兼職未申報與角色衝突案", "zh-Hans": "兼职未申报与角色冲突案", "en": "Undeclared Outside Job", "pt": "Acumulação Não Declarada" } },
+      { id: "case018", code: "CASE 18", cat: "prevention", w: "chen_zhiming", coins: 185, rep: 42, title: { "zh-Hant": "證據封存與檔案銷毀疑雲案", "zh-Hans": "证据封存与档案销毁疑云案", "en": "Document Destruction", "pt": "Destruição de Arquivos" } },
+      { id: "case019", code: "CASE 19", cat: "prevention", w: "lin_yaqi", coins: 180, rep: 40, title: { "zh-Hant": "輪調制度規避與長期把持案", "zh-Hans": "轮调制度规避与长期把持案", "en": "Job Rotation Evasion", "pt": "Evasão à Rotação" } },
+      { id: "case020", code: "CASE 20", cat: "prevention", w: "chen_zhiming", coins: 200, rep: 45, title: { "zh-Hant": "跨部門專案利益輸送總檢案", "zh-Hans": "跨部门专案利益输送总检案", "en": "Final Integrity Audit", "pt": "Auditoria Final" } }
+    ];
+
+    function loc(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj[store.language] || obj["zh-Hant"] || "";
+    }
+
+    function t(key) {
+      const d = I18N[store.language] || I18N["zh-Hant"];
+      return d[key] ?? I18N["zh-Hant"][key] ?? key;
+    }
+
+    function buildCaseObj(seed) {
+      const lang = store.language || "zh-Hant";
+      const title = loc(seed.title);
+      const catName = loc(CAT_NAMES[seed.cat]);
+      const isMale = seed.w === "chen_zhiming";
+      const witnessName = isMale
+        ? (lang === "en" ? "Mr. Chen" : lang === "pt" ? "Sr. Chen" : lang === "zh-Hans" ? "陈志明" : "陳志明")
+        : (lang === "en" ? "Ms. Lin" : lang === "pt" ? "Sra. Lin" : lang === "zh-Hans" ? "林雅琪" : "林雅琪");
+      const role = isMale
+        ? (lang === "en" ? "Department Lead" : lang === "pt" ? "Chefe de Departamento" : lang === "zh-Hans" ? "部门主管" : "部門主管")
+        : (lang === "en" ? "Project Coordinator" : lang === "pt" ? "Coordenadora" : lang === "zh-Hans" ? "项目协调员" : "專案協調員");
+
+      const keyName = lang === "en" ? "Brass Key" : lang === "pt" ? "Chave" : lang === "zh-Hans" ? "备用钥匙" : "備用鑰匙";
+      const hotspots = {};
+      BASE_FURNITURE_LAYOUT.forEach(f => {
+        hotspots[f.id] = {
+          desc: lang === "en" ? `The ${loc(f.name)} looks tidy. No clue here.` : lang === "pt" ? `${loc(f.name)} parece em ordem.` : lang === "zh-Hans" ? `${loc(f.name)}很整洁，暂无异常。` : `${loc(f.name)}看起來很整潔，暫無異常。`
+        };
+      });
+      const caseIdx = parseInt(seed.id.replace("case", ""), 10) || 1;
+      hotspots.sofa = {
+        clueId: seed.id + "_key", isKey: false, isDecoy: false, grantsItem: keyName,
+        name: lang === "en" ? "Hidden Key" : lang === "pt" ? "Chave Escondida" : lang === "zh-Hans" ? "沙发下的钥匙" : "沙發下的鑰匙",
+        desc: lang === "en" ? "A brass key that unlocks the corner safe." : lang === "pt" ? "Uma chave para abrir o cofre." : lang === "zh-Hans" ? "可开启角落保险箱的钥匙。" : "可開啟角落保險箱的鑰匙。"
+      };
+      hotspots.safe = {
+        clueId: seed.id + "_ledger", isKey: true, isDecoy: false, requireItem: keyName,
+        lockMsg: lang === "en" ? "Locked! Find the key on the sofa first." : lang === "pt" ? "Trancado! Procure a chave no sofá." : lang === "zh-Hans" ? "保险箱上锁了，请先去沙发找钥匙。" : "保險箱上鎖了，請先去沙發找鑰匙。",
+        name: lang === "en" ? `Case ${caseIdx} Secret Ledger` : lang === "pt" ? `Registo Secreto #${caseIdx}` : lang === "zh-Hans" ? `${seed.code} 机密往来账本` : `${seed.code} 機密往來帳本`,
+        desc: lang === "en" ? `Records of undeclared benefits related to ${title}.` : lang === "pt" ? `Registos de benefícios não declarados (${title}).` : lang === "zh-Hans" ? `记载「${title}」未申报利益与违规往来的账本。` : `記載「${title}」未申報利益與違規往來的帳本。`
+      };
+      hotspots.computer = {
+        clueId: seed.id + "_email", isKey: true, isDecoy: false,
+        name: lang === "en" ? `Case ${caseIdx} Encrypted Email` : lang === "pt" ? `Email Encriptado #${caseIdx}` : lang === "zh-Hans" ? `${seed.code} 异常加密邮件` : `${seed.code} 異常加密電郵`,
+        desc: lang === "en" ? `Digital messages confirming improper favors in ${title}.` : lang === "pt" ? `Mensagens que confirmam favorecimento em ${title}.` : lang === "zh-Hans" ? `证实「${title}」不当利益交换的往来邮件。` : `證實「${title}」不當利益交換的往來電郵。`
+      };
+      hotspots.bookshelf = {
+        clueId: seed.id + "_decoy", isKey: false, isDecoy: true,
+        name: lang === "en" ? `Decoy: ${catName} Brochure` : lang === "pt" ? `Falsa: Folheto ${catName}` : lang === "zh-Hans" ? `干扰：${catName}公开宣导手册` : `干擾：${catName}公開宣導手冊`,
+        desc: lang === "en" ? "Just a standard public brochure, not evidence." : lang === "pt" ? "Apenas um folheto comum." : lang === "zh-Hans" ? "普通公开宣传资料，并非违规证据。" : "普通公開宣傳資料，並非違規證據。"
+      };
+      hotspots.trash = {
+        clueId: seed.id + "_decoy2", isKey: false, isDecoy: true,
+        name: lang === "en" ? "Decoy: Empty Coffee Cup Receipt" : lang === "pt" ? `Falsa: Recibo de Café` : lang === "zh-Hans" ? "干扰：个人便利店咖啡小票" : "干擾：個人便利店咖啡收據",
+        desc: lang === "en" ? "A personal receipt unrelated to the investigation." : lang === "pt" ? "Recibo pessoal sem relação com o caso." : lang === "zh-Hans" ? "与本案调查无关的个人消费收据。" : "與本案調查無關的個人消費收據。"
+      };
+      hotspots.safe = {
+        clueId: seed.id + "_ledger", isKey: true, isDecoy: false, requireItem: keyName,
+        lockMsg: lang === "en" ? "Locked! Find the key on the sofa first." : lang === "pt" ? "Trancado! Procure a chave no sofá." : lang === "zh-Hans" ? "保险箱上锁了，请先去沙发找钥匙。" : "保險箱上鎖了，請先去沙發找鑰匙。",
+        name: lang === "en" ? "Secret Ledger" : lang === "pt" ? "Registo Secreto" : lang === "zh-Hans" ? "机密往来账本" : "機密往來帳本",
+        desc: lang === "en" ? "Records of undeclared benefits and conflict of interest." : lang === "pt" ? "Registos de benefícios não declarados." : lang === "zh-Hans" ? "记载未申报利益与违规往来的账本。" : "記載未申報利益與違規往來的帳本。"
+      };
+      hotspots.computer = {
+        clueId: seed.id + "_email", isKey: true, isDecoy: false,
+        name: lang === "en" ? "Suspicious Email" : lang === "pt" ? "Email Suspeito" : lang === "zh-Hans" ? "异常往来邮件" : "異常往來電郵",
+        desc: lang === "en" ? "Messages confirming improper favors." : lang === "pt" ? "Mensagens que confirmam favorecimento." : lang === "zh-Hans" ? "证实不当利益交换的往来邮件。" : "證實不當利益交換的往來電郵。"
+      };
+      hotspots.bookshelf = {
+        clueId: seed.id + "_decoy", isKey: false, isDecoy: true,
+        name: lang === "en" ? "Normal Brochure (Decoy)" : lang === "pt" ? "Folheto Comum (Falsa)" : lang === "zh-Hans" ? "干扰：一般宣导手册" : "干擾：一般宣導手冊",
+        desc: lang === "en" ? "Just a standard brochure, not evidence." : lang === "pt" ? "Apenas um folheto comum." : lang === "zh-Hans" ? "普通宣传资料，并非违规证据。" : "普通宣傳資料，並非違規證據。"
+      };
+
+      const prevText = lang === "en" ? "Declare conflicts of interest early and refuse improper benefits." : lang === "pt" ? "Declare conflitos de interesses e recuse benefícios indevidos." : lang === "zh-Hans" ? "防贪启示：利益先申报、私利不沾手、程序要公开。" : "防貪啟示：利益先申報、私利不沾手、程序要公開。";
+      const lawText = lang === "en" ? "Criminal Code: Bribery & Conflict of Interest Rules" : lang === "pt" ? "Código Penal: Suborno e Conflito de Interesses" : lang === "zh-Hans" ? "相关律法：《刑法典》受贿罪及利益冲突申报与回避规定" : "相關律法：《刑法典》受賄罪及利益衝突申報與迴避規定";
+
+      return {
+        id: seed.id, code: seed.code, cat: seed.cat, catName, title,
+        tag: catName, rewardCoins: seed.coins, rewardRep: seed.rep,
+        witness: { name: witnessName, gender: isMale ? "male" : "female", model: seed.w, role, voiceDesc: isMale ? (lang === "en" ? "Deep Voice" : lang === "pt" ? "Voz Grave" : "低沉男聲") : (lang === "en" ? "Clear Voice" : lang === "pt" ? "Voz Clara" : "清亮女聲") },
+        introSlides: [
+          { speaker: lang === "en" ? "Act 1" : lang === "pt" ? "Ato 1" : "第一幕", text: `${title} — ${prevText}`, actorA: seed.w, actorB: "player" },
+          { speaker: lang === "en" ? "Act 2" : lang === "pt" ? "Ato 2" : "第二幕", text: prevText, actorA: seed.w, actorB: "player" },
+          { speaker: lang === "en" ? "Act 3" : lang === "pt" ? "Ato 3" : "第三幕", text: lang === "en" ? "Start investigating the scene and present evidence in court!" : lang === "pt" ? "Inicie a inspeção e apresente as provas em tribunal!" : lang === "zh-Hans" ? "请搜集现场证据、询问证人，并前往法庭裁定！" : "請蒐集現場證據、詢問證人，並前往法庭裁定！", actorA: "player", actorB: seed.w }
+        ],
+        briefHeadline: title,
+        briefSummary: lang === "en" ? `Investigate ${title} in the office, gather key clues, and make a fair ruling in court.` : lang === "pt" ? `Investigue ${title} no escritório, recolha pistas e julgue com justiça.` : lang === "zh-Hans" ? `请勘查现场找出「${title}」的关键证据，并依法公正审理。` : `請勘查現場找出「${title}」的關鍵證據，並依法公正審理。`,
+        preventionNote: prevText,
+        hardTwistSummary: lang === "en" ? "[Hard Mode] Audit triggered! Check evidence bag mid-investigation." : lang === "pt" ? "[Modo Difícil] Auditoria surpresa ativa!" : lang === "zh-Hans" ? "【困难模式突发】稽核组突击查核，请打开证据袋核对！" : "【困難模式突發】稽核組突擊查核，請打開證據袋核對！",
+        hotspots,
+        questions: [
+          { id: seed.id + "_q1", label: lang === "en" ? "Ask about the incident" : lang === "pt" ? "Perguntar sobre o caso" : lang === "zh-Hans" ? "询问案件经过" : "詢問案件經過", hint: lang === "en" ? "Initial reply" : lang === "pt" ? "Resposta inicial" : "初步回應", text: lang === "en" ? "I don't think this is a big issue. Please review carefully." : lang === "pt" ? "Não me parece nada grave." : lang === "zh-Hans" ? "我认为事情没那么严重，请专员明察。" : "我認為事情沒那麼嚴重，請專員明察。" },
+          { id: seed.id + "_q2", label: lang === "en" ? "Confront with key evidence" : lang === "pt" ? "Confrontar com provas" : lang === "zh-Hans" ? "出示关键证据追问" : "出示關鍵證據追問", hint: lang === "en" ? "Requires Secret Ledger" : lang === "pt" ? "Requer Registo Secreto" : lang === "zh-Hans" ? "需先取得机密账本" : "需先取得機密帳本", requireClue: seed.id + "_ledger", text: lang === "en" ? "How did you find that ledger? I will cooperate fully." : lang === "pt" ? "Como encontrou isso? Vou cooperar." : lang === "zh-Hans" ? "这本账本怎么会被找到……我愿意说明清楚。" : "這本帳本怎麼會被找到……我願意說明清楚。", lockedText: lang === "en" ? "(Find the Secret Ledger first!)" : lang === "pt" ? "(Encontre o Registo Secreto primeiro!)" : lang === "zh-Hans" ? "（请先取得机密往来账本！）" : "（請先取得機密往來帳本！）" }
+        ],
+        courtChecks: [
+          { id: seed.id + "_ledger", label: hotspots.safe.name, shouldBeValid: true },
+          { id: seed.id + "_email", label: hotspots.computer.name, shouldBeValid: true },
+          { id: seed.id + "_decoy", label: hotspots.bookshelf.name, shouldBeValid: false },
+          { id: seed.id + "_decoy2", label: hotspots.trash.name, shouldBeValid: false }
+        ],
+        lawOptions: [
+          { id: seed.id + "_guilty", label: `【${t("stampArrest")}】${lawText}`, isCorrect: true, article: lawText, reason: prevText },
+          { id: seed.id + "_acquit", label: `【${t("stampAcquit")}】`, isCorrect: false, article: lawText, reason: prevText }
+        ],
+        knowledge: { body: `${lawText} — ${prevText}`, takeaway: prevText }
+      };
+    }
+
+    function makeDefaultSlot(id, name, gender = "male") {
+      return {
+        slotId: id, playerName: name, gender, coins: 250, reputation: 0,
+        equippedOutfit: "trench_slate", ownedOutfits: ["trench_slate"],
+        equippedWallArt: "art_city_night", ownedWallArt: ["art_city_night"],
+        equippedWallpaper: "wall_warm_cream", ownedWallpaper: ["wall_warm_cream"],
+        ownedFurniture: ["furn_plant", "furn_sofa", "furn_trash", "furn_table", "furn_bookshelf", "furn_cabinet"],
+        customPortrait: { hair: "classic", expression: "calm", pose: "stand" },
+        officeFloors: { f1: null, f2: null, f3: null },
+        unlockedBadges: [], history: []
+      };
+    }
+
+    function loadMultiStore() {
+      try {
+        const raw = localStorage.getItem(MULTI_SAVE_KEY);
+        if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.slots) && p.slots.length > 0) return p; }
+      } catch (e) {}
+      return { activeSlotId: "slot_1", language: "zh-Hant", voicePackId: "auto_role", fontScale: 1, senMode: false, senAutoRead: true, slots: [makeDefaultSlot("slot_1", "專員一號", "male")] };
+    }
+
+    let store = loadMultiStore();
+    function getActiveSlot() {
+      let s = store.slots.find(x => x.slotId === store.activeSlotId);
+      if (!s) { s = store.slots[0]; store.activeSlotId = s.slotId; }
+      return s;
+    }
+    function persistStore() {
+      try { localStorage.setItem(MULTI_SAVE_KEY, JSON.stringify(store)); } catch (e) {}
+      updateTopBar();
+    }
+    function getRankInfo(rep) {
+      let idx = 0;
+      for (let i = 0; i < RANKS.length; i++) if (rep >= RANKS[i].minRep) idx = i;
+      return { index: idx, current: RANKS[idx], next: RANKS[idx + 1] || null };
+    }
+    function canCustomizePortrait(slot) { return getRankInfo(slot.reputation || 0).index >= PORTRAIT_CUSTOM_UNLOCK_INDEX; }
+    function unlockBadge(badgeId) {
+      const slot = getActiveSlot();
+      if (!slot.unlockedBadges.includes(badgeId)) {
+        slot.unlockedBadges.push(badgeId);
+        const b = BADGES.find(x => x.id === badgeId);
+        if (b) showCenterBanner(`🏅 ${loc(b.name)}`, 2200);
+        persistStore();
+      }
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = "zh-Hant";
+      store.language = lang;
+      document.documentElement.lang = lang;
+      document.title = t("docTitle");
+      persistStore();
+
+      ["zh-Hant", "zh-Hans", "en", "pt"].forEach(code => {
+        const b = document.getElementById("langBtn-" + code);
+        if (b) b.className = code === lang ? "pixel-btn-gold px-2 py-1 text-xs" : "pixel-btn-sec px-2 py-1 text-xs";
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (k) el.textContent = t(k);
+      });
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("navBrandTitle", t("brandTitle"));
+      setTxt("navBrandSub", t("brandSub"));
+      setTxt("navAccountLabel", t("account"));
+      setTxt("navSettingsLabel", t("settings"));
+      setTxt("accHeading", t("accHeading"));
+      setTxt("accSub", t("accSub"));
+      setTxt("homeBannerTag1", t("bannerTag1"));
+      setTxt("homeBannerTag2", t("bannerTag2"));
+      setTxt("homeWelcomeTitle", t("welcomeTitle"));
+      setTxt("homeWelcomeDesc", t("welcomeDesc"));
+      setTxt("homeActionCenterTitle", t("actionTitle"));
+      setTxt("homeActionCenterDesc", t("actionDesc"));
+      setTxt("btnStartCaseTitle", t("startCase"));
+      setTxt("btnStartCaseSub", t("startCaseSub"));
+      setTxt("btnShopTitle", t("shop"));
+      setTxt("btnShopSub", t("shopSub"));
+      setTxt("btnOfficeTitle", t("office"));
+      setTxt("btnOfficeSub", t("officeSub"));
+      setTxt("btnAchTitle", t("ach"));
+      setTxt("btnAchSub", t("achSub"));
+      setTxt("homeCoinsLabel", t("coinsLabel"));
+      setTxt("homeRepLabel", t("repLabel"));
+      setTxt("casesHeading", t("casesHeading"));
+      setTxt("casesSub", t("casesSub"));
+      setTxt("sceneHoverLabel", t("hoverDefault"));
+      setTxt("muteToggleBtn", speechMuted ? t("muteOn") : t("muteOff"));
+      setTxt("voiceStatusText", t("voiceIdle"));
+      setTxt("officeEditToggleBtn", officeEditMode ? t("officeDoneBtn") : t("officeEditBtn"));
+
+      ["f1", "f2", "f3"].forEach(fid => setTxt("floorBtn-" + fid, loc(FLOOR_NAMES[fid])));
+      setTxt("officeCurrentFloorLabel", t("currentFloorPrefix") + loc(FLOOR_NAMES[currentOfficeFloor]));
+
+      syncSenUI();
+      updateTopBar();
+      populateWallpaperSelect();
+      if (currentView === "home") renderHome();
+      if (currentView === "accounts") renderAccountsPage();
+      if (currentView === "cases") renderCasesList();
+      if (currentView === "shop") renderShop();
+      if (currentView === "office") { renderOfficeCanvas(); if (officeEditMode) renderOfficeWarehouse(); }
+      if (currentView === "achievements") renderAchievementsPage();
+      if (currentView === "game" && currentCase) {
+        const seed = CASE_TITLES.find(x => x.id === currentCase.id);
+        if (seed) { currentCase = buildCaseObj(seed); setTxt("gameCaseCode", `${currentCase.code}・${currentCase.catName}`); setTxt("gameCaseTitle", currentCase.title); setGamePhase(currentPhase); }
+      }
+    }
+
+    function applyFontScale(scale) { store.fontScale = Number(scale) || 1; document.documentElement.style.setProperty("--font-scale", String(store.fontScale)); persistStore(); }
+    function toggleSenMode() { store.senMode = !store.senMode; if (store.senMode && store.fontScale < 1.1) { store.fontScale = 1.1; document.documentElement.style.setProperty("--font-scale", "1.1"); } persistStore(); syncSenUI(); }
+    function syncSenUI() {
+      document.body.classList.toggle("sen-mode", !!store.senMode);
+      const b = document.getElementById("topSenBtn");
+      if (b) { b.textContent = store.senMode ? t("senOn") : t("senOff"); b.className = store.senMode ? "pixel-btn-gold px-2.5 py-1 text-xs" : "pixel-btn-sec px-2.5 py-1 text-xs"; }
+      const ind = document.getElementById("homeSenIndicator"); if (ind) ind.classList.toggle("hidden", !store.senMode);
+      const mb = document.getElementById("senMicroGoalBar"); if (mb) { mb.classList.toggle("hidden", !(store.senMode && currentView === "game")); updateSenMicroGoal(); }
+    }
+    function updateSenMicroGoal() {
+      const el = document.getElementById("senMicroGoalText"); if (!el) return;
+      el.textContent = t(currentPhase === "brief" ? "selectDiffTitle" : currentPhase === "scene" ? "collectedCluesTitle" : currentPhase === "court" ? "courtStep1" : "step1");
+    }
+    function speakCurrentSenGoal() { const txt = document.getElementById("senMicroGoalText")?.textContent || ""; if (txt) speakTextRaw(txt, "female"); }
+
+    let speechMuted = false, lastSpokenText = "", lastSpokenGender = "male";
+    let cachedVoices = [];
+    function loadVoices() {
+      try {
+        if ("speechSynthesis" in window) {
+          cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (e) {}
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickBestVoice(langCode) {
+      if (!cachedVoices.length) loadVoices();
+      const target = (langCode || "zh-TW").toLowerCase();
+      const prefix = target.split("-")[0];
+      return cachedVoices.find(v => v.lang && v.lang.toLowerCase() === target)
+        || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix))
+        || null;
+    }
+    function selectVoicePack(id) { store.voicePackId = id; persistStore(); const p = VOICE_PACKS.find(v => v.id === id); if (p) speakTextRaw(loc(p.name), "female"); }
+    function stopAllSpeech() { try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {} }
+    function speakTextRaw(text, gender = "male") {
+      if (speechMuted || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.resume();
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = t("ttsLang");
+        const v = pickBestVoice(u.lang);
+        if (v) u.voice = v;
+        u.volume = 1;
+        const p = VOICE_PACKS.find(v => v.id === store.voicePackId) || VOICE_PACKS[0];
+        u.pitch = p.pitch !== null ? p.pitch : (gender === "female" ? 1.50 : 0.60);
+        u.rate = store.senMode ? Math.min(p.rate, 0.85) : (gender === "female" ? p.rate : Math.max(0.85, p.rate - 0.04));
+        setTimeout(() => {
+          try { window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) {}
+        }, 60);
+      } catch (e) {}
+    }
+    function speakWitnessLine(text, gender) {
+      lastSpokenText = text; lastSpokenGender = gender;
+      const st = document.getElementById("voiceStatusText");
+      if (speechMuted) { if (st) st.textContent = t("voiceMuted"); return; }
+      if (!("speechSynthesis" in window)) { if (st) st.textContent = t("voiceUnsupported"); return; }
+      try {
+        window.speechSynthesis.resume();
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = t("ttsLang");
+        const v = pickBestVoice(u.lang);
+        if (v) u.voice = v;
+        u.volume = 1;
+        const p = VOICE_PACKS.find(v => v.id === store.voicePackId) || VOICE_PACKS[0];
+        u.pitch = p.pitch !== null ? p.pitch : (gender === "female" ? 1.50 : 0.60);
+        u.rate = store.senMode ? Math.min(p.rate, 0.85) : (gender === "female" ? p.rate : Math.max(0.85, p.rate - 0.04));
+        u.onstart = () => { if (st) st.textContent = t("voiceSpeaking"); };
+        u.onend = () => { if (st) st.textContent = t("voiceDone"); };
+        u.onerror = () => { if (st) st.textContent = t("voiceUnsupported"); };
+        setTimeout(() => {
+          try { window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) {}
+        }, 60);
+      } catch (e) {}
+    }
+    function speakWitnessLine(text, gender) {
+      lastSpokenText = text; lastSpokenGender = gender;
+      const st = document.getElementById("voiceStatusText");
+      if (speechMuted) { if (st) st.textContent = t("voiceMuted"); return; }
+      if (!("speechSynthesis" in window)) { if (st) st.textContent = t("voiceUnsupported"); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text); u.lang = t("ttsLang");
+        const p = VOICE_PACKS.find(v => v.id === store.voicePackId) || VOICE_PACKS[0];
+        u.pitch = p.pitch !== null ? p.pitch : (gender === "female" ? 1.50 : 0.60);
+        u.rate = store.senMode ? Math.min(p.rate, 0.85) : (gender === "female" ? p.rate : Math.max(0.85, p.rate - 0.04));
+        u.onstart = () => { if (st) st.textContent = t("voiceSpeaking"); };
+        u.onend = () => { if (st) st.textContent = t("voiceDone"); };
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function replayWitnessSpeech() { if (lastSpokenText) speakWitnessLine(lastSpokenText, lastSpokenGender); }
+    function toggleSpeechMute() {
+      speechMuted = !speechMuted;
+      const b = document.getElementById("muteToggleBtn"); if (b) b.textContent = speechMuted ? t("muteOn") : t("muteOff");
+      if (speechMuted) stopAllSpeech();
+    }
+
+    function px(ctx, x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+    function getOutfitObj(id) { return OUTFIT_ITEMS.find(o => o.id === id) || OUTFIT_ITEMS[0]; }
+
+    function renderPixelPortrait(canvas, roleType, options = {}) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, 48, 48);
+
+      const slot = getActiveSlot();
+      const skin = "#f2ccb0";
+      const skinShade = "#dfa985";
+      const blush = "#e69f8c";
+      const outline = "#211611";
+
+      if (roleType === "player") {
+        const gender = options.gender || slot.gender || "male";
+        const outfit = getOutfitObj(options.outfitId || slot.equippedOutfit);
+        const cp = canCustomizePortrait(slot) ? slot.customPortrait : { hair: gender === "female" ? "bob_cut" : "classic", expression: "calm", pose: "stand" };
+        const hairColor = gender === "female" ? "#4a2e22" : "#2e221c";
+        const hairHighlight = gender === "female" ? "#6e4736" : "#4a382f";
+
+        // 後髮（高馬尾 / 長捲髮 / 雙髮髻 / 側邊麻花辮）
+        if (cp.hair === "ponytail") {
+          px(ctx, 29, 7, 7, 15, outline);
+          px(ctx, 30, 8, 5, 13, hairColor);
+          px(ctx, 31, 9, 2, 6, hairHighlight);
+          px(ctx, 28, 8, 3, 3, "#c4923b");
+        } else if (cp.hair === "long_wave") {
+          px(ctx, 11, 8, 6, 20, outline);
+          px(ctx, 12, 9, 5, 18, hairColor);
+          px(ctx, 31, 8, 6, 20, outline);
+          px(ctx, 31, 9, 5, 18, hairColor);
+        } else if (cp.hair === "twin_bun") {
+          px(ctx, 10, 4, 6, 6, outline);
+          px(ctx, 11, 5, 4, 4, hairColor);
+          px(ctx, 32, 4, 6, 6, outline);
+          px(ctx, 33, 5, 4, 4, hairColor);
+        } else if (cp.hair === "side_braid") {
+          px(ctx, 11, 12, 5, 16, outline);
+          px(ctx, 12, 13, 3, 14, hairColor);
+          px(ctx, 12, 24, 3, 2, "#c4923b");
+        }
+
+        // 雙腿與皮鞋
+        px(ctx, 16, 40, 6, 4, outline);
+        px(ctx, 26, 40, 6, 4, outline);
+        px(ctx, 17, 41, 4, 2, "#3a2e29");
+        px(ctx, 27, 41, 4, 2, "#3a2e29");
+        px(ctx, 16, 34, 16, 7, "#2b2f38");
+        px(ctx, 23, 35, 2, 6, outline);
+
+        // 身體與風衣
+        px(ctx, 12, 21, 24, 15, outline);
+        px(ctx, 13, 22, 22, 13, outfit.coat);
+        px(ctx, 13, 29, 22, 6, outfit.coatDark);
+        // 領口、襯衫、領帶
+        px(ctx, 20, 22, 8, 8, "#faf4ea");
+        px(ctx, 23, 22, 2, 7, outfit.tie);
+        // 翻領與腰帶扣
+        px(ctx, 17, 22, 3, 8, outfit.coatDark);
+        px(ctx, 28, 22, 3, 8, outfit.coatDark);
+        px(ctx, 14, 30, 20, 2, outfit.coatDark);
+        px(ctx, 21, 30, 6, 3, outfit.accent);
+        // 偵探徽章
+        px(ctx, 16, 26, 3, 3, "#e6be6a");
+
+        // 姿勢
+        if (cp.pose === "arms_cross") {
+          px(ctx, 12, 27, 24, 6, outline);
+          px(ctx, 13, 28, 22, 4, outfit.coatDark);
+          px(ctx, 18, 28, 4, 4, skin);
+          px(ctx, 26, 28, 4, 4, skin);
+        } else if (cp.pose === "point_clue") {
+          px(ctx, 10, 23, 3, 10, outfit.coat);
+          px(ctx, 10, 32, 3, 3, skin);
+          px(ctx, 35, 21, 6, 4, outfit.coat);
+          px(ctx, 40, 20, 3, 3, skin);
+          px(ctx, 43, 19, 2, 2, skin);
+        } else if (cp.pose === "salute") {
+          px(ctx, 10, 23, 3, 10, outfit.coat);
+          px(ctx, 10, 32, 3, 3, skin);
+          px(ctx, 33, 15, 4, 10, outfit.coat);
+          px(ctx, 31, 13, 4, 3, skin);
+        } else {
+          px(ctx, 10, 23, 3, 10, outfit.coat);
+          px(ctx, 35, 23, 3, 10, outfit.coat);
+          px(ctx, 10, 32, 3, 3, skin);
+          px(ctx, 35, 32, 3, 3, skin);
+        }
+
+        // 頭部
+        px(ctx, 15, 7, 18, 14, outline);
+        px(ctx, 16, 8, 16, 12, skin);
+        px(ctx, 16, 18, 16, 2, skinShade);
+        // 髮型細節
+        px(ctx, 14, 4, 20, 6, outline);
+        px(ctx, 15, 5, 18, 5, hairColor);
+        px(ctx, 17, 5, 8, 2, hairHighlight);
+        if (cp.hair === "side_part") {
+          px(ctx, 15, 9, 10, 3, hairColor);
+          px(ctx, 27, 9, 5, 2, hairColor);
+        } else if (cp.hair === "bob_cut") {
+          px(ctx, 12, 9, 4, 13, outline);
+          px(ctx, 13, 9, 3, 12, hairColor);
+          px(ctx, 32, 9, 4, 13, outline);
+          px(ctx, 32, 9, 3, 12, hairColor);
+        } else if (cp.hair === "spiky") {
+          px(ctx, 15, 2, 3, 3, hairColor);
+          px(ctx, 21, 1, 4, 4, hairColor);
+          px(ctx, 28, 2, 3, 3, hairColor);
+        } else if (cp.hair === "slick_back") {
+          px(ctx, 16, 4, 16, 3, hairHighlight);
+          px(ctx, 14, 6, 2, 4, hairColor);
+          px(ctx, 32, 6, 2, 4, hairColor);
+        } else if (cp.hair === "crew_cut") {
+          px(ctx, 15, 5, 18, 3, hairColor);
+        } else if (cp.hair === "classic") {
+          px(ctx, 15, 9, 5, 2, hairColor);
+          px(ctx, 28, 9, 4, 2, hairColor);
+        }
+
+        // 偵探禮帽
+        if (outfit.hat) {
+          px(ctx, 10, 5, 28, 3, outline);
+          px(ctx, 11, 6, 26, 2, outfit.coatDark);
+          px(ctx, 15, 1, 18, 5, outline);
+          px(ctx, 16, 2, 16, 4, outfit.coat);
+          px(ctx, 16, 4, 16, 1, outfit.accent);
+        }
+
+        // 5 種表情
+        if (cp.expression === "serious") {
+          px(ctx, 18, 12, 4, 1, outline);
+          px(ctx, 26, 12, 4, 1, outline);
+          px(ctx, 19, 14, 2, 2, "#1a1310");
+          px(ctx, 27, 14, 2, 2, "#1a1310");
+          px(ctx, 21, 17, 6, 1, "#8a4d40");
+        } else if (cp.expression === "determined") {
+          px(ctx, 18, 11, 3, 1, outline);
+          px(ctx, 20, 12, 2, 1, outline);
+          px(ctx, 27, 11, 3, 1, outline);
+          px(ctx, 26, 12, 2, 1, outline);
+          px(ctx, 19, 14, 2, 2, "#1a1310");
+          px(ctx, 27, 14, 2, 2, "#1a1310");
+          px(ctx, 22, 17, 5, 1, "#9c5e4c");
+        } else if (cp.expression === "surprised") {
+          px(ctx, 18, 11, 4, 1, outline);
+          px(ctx, 26, 11, 4, 1, outline);
+          px(ctx, 19, 13, 3, 3, "#1a1310");
+          px(ctx, 26, 13, 3, 3, "#1a1310");
+          px(ctx, 20, 13, 1, 1, "#ffffff");
+          px(ctx, 27, 13, 1, 1, "#ffffff");
+          px(ctx, 23, 17, 2, 2, "#8a4d40");
+        } else if (cp.expression === "smile") {
+          px(ctx, 19, 14, 2, 2, "#1a1310");
+          px(ctx, 27, 14, 2, 2, "#1a1310");
+          px(ctx, 17, 16, 2, 1, blush);
+          px(ctx, 29, 16, 2, 1, blush);
+          px(ctx, 21, 17, 6, 1, "#a65949");
+          px(ctx, 22, 18, 4, 1, "#a65949");
+        } else {
+          px(ctx, 19, 14, 2, 3, "#1a1310");
+          px(ctx, 27, 14, 2, 3, "#1a1310");
+          px(ctx, 19, 14, 1, 1, "#ffffff");
+          px(ctx, 27, 14, 1, 1, "#ffffff");
+          px(ctx, 22, 17, 4, 1, "#9c5e4c");
+        }
+      } else if (roleType === "chen_zhiming") {
+        // 男證人：陳志明（卡其西裝、紅領帶、黑框眼鏡）
+        px(ctx, 16, 40, 6, 4, outline);
+        px(ctx, 26, 40, 6, 4, outline);
+        px(ctx, 16, 34, 16, 7, "#3e3530");
+        px(ctx, 12, 21, 24, 14, outline);
+        px(ctx, 13, 22, 22, 12, "#b89f82");
+        px(ctx, 20, 22, 8, 8, "#faf4ea");
+        px(ctx, 23, 22, 2, 7, "#8f2d2d");
+        px(ctx, 10, 23, 3, 10, "#9e8568");
+        px(ctx, 35, 23, 3, 10, "#9e8568");
+        px(ctx, 10, 32, 3, 3, skin);
+        px(ctx, 35, 32, 3, 3, skin);
+        // 頭部與短髮
+        px(ctx, 15, 7, 18, 14, outline);
+        px(ctx, 16, 8, 16, 12, skin);
+        px(ctx, 16, 18, 16, 2, skinShade);
+        px(ctx, 14, 4, 20, 6, outline);
+        px(ctx, 15, 5, 18, 4, "#1f1b1a");
+        // 黑框眼鏡
+        px(ctx, 17, 12, 6, 4, "#242424");
+        px(ctx, 25, 12, 6, 4, "#242424");
+        px(ctx, 23, 13, 2, 1, "#242424");
+        px(ctx, 18, 13, 4, 2, "#dce8f2");
+        px(ctx, 26, 13, 4, 2, "#dce8f2");
+        px(ctx, 19, 13, 2, 2, "#1c1512");
+        px(ctx, 27, 13, 2, 2, "#1c1512");
+        px(ctx, 22, 18, 4, 1, "#8a5343");
+      } else if (roleType === "lin_yaqi") {
+        // 女證人：林雅琪（酒紅西裝、金色胸針、深棕長髮）
+        px(ctx, 11, 8, 6, 20, outline);
+        px(ctx, 12, 9, 5, 18, "#3b231d");
+        px(ctx, 31, 8, 6, 20, outline);
+        px(ctx, 31, 9, 5, 18, "#3b231d");
+        px(ctx, 16, 40, 6, 4, outline);
+        px(ctx, 26, 40, 6, 4, outline);
+        px(ctx, 16, 34, 16, 7, "#2c2426");
+        px(ctx, 12, 21, 24, 14, outline);
+        px(ctx, 13, 22, 22, 12, "#7c2d3a");
+        px(ctx, 20, 22, 8, 8, "#faf4ea");
+        px(ctx, 16, 25, 3, 3, "#e6be6a"); // 金色胸針
+        px(ctx, 10, 23, 3, 10, "#66222e");
+        px(ctx, 35, 23, 3, 10, "#66222e");
+        px(ctx, 10, 32, 3, 3, skin);
+        px(ctx, 35, 32, 3, 3, skin);
+        // 頭部與長髮劉海
+        px(ctx, 15, 7, 18, 14, outline);
+        px(ctx, 16, 8, 16, 12, skin);
+        px(ctx, 16, 18, 16, 2, skinShade);
+        px(ctx, 14, 4, 20, 6, outline);
+        px(ctx, 15, 5, 18, 5, "#3b231d");
+        px(ctx, 18, 6, 7, 2, "#633f34");
+        px(ctx, 19, 14, 2, 3, "#1b1411");
+        px(ctx, 27, 14, 2, 3, "#1b1411");
+        px(ctx, 19, 14, 1, 1, "#ffffff");
+        px(ctx, 27, 14, 1, 1, "#ffffff");
+        px(ctx, 17, 16, 2, 1, blush);
+        px(ctx, 29, 16, 2, 1, blush);
+        px(ctx, 22, 17, 4, 1, "#b55d5d");
+      } else {
+        // 法官（黑袍、白領、灰髮、木製法槌）
+        px(ctx, 11, 20, 26, 23, outline);
+        px(ctx, 12, 21, 24, 21, "#262830");
+        px(ctx, 20, 21, 8, 7, "#faf4ea");
+        px(ctx, 22, 24, 4, 4, "#e0e0e0");
+        px(ctx, 15, 7, 18, 14, outline);
+        px(ctx, 16, 8, 16, 12, skin);
+        px(ctx, 16, 18, 16, 2, skinShade);
+        px(ctx, 14, 4, 20, 6, outline);
+        px(ctx, 15, 5, 18, 4, "#6e6864");
+        px(ctx, 19, 14, 2, 2, "#1c1512");
+        px(ctx, 27, 14, 2, 2, "#1c1512");
+        px(ctx, 21, 17, 6, 1, "#7d5044");
+        // 法槌
+        px(ctx, 35, 22, 3, 12, "#5e3d28");
+        px(ctx, 32, 19, 9, 5, "#875738");
+        px(ctx, 33, 20, 7, 2, "#a8714a");
+      }
+    }
+
+    function drawWalkingPlayer(ctx, x, y, walkFrame, facing = 1) {
+      const slot = getActiveSlot();
+      const outfit = getOutfitObj(slot.equippedOutfit);
+      const isMoving = Math.abs(Math.sin(walkFrame * 0.45)) > 0.05;
+      const bob = isMoving ? Math.sin(walkFrame * 0.45) * 2.5 : 0;
+      const legSwing = isMoving ? Math.sin(walkFrame * 0.45) * 4 : 0;
+      const hairColor = slot.gender === "female" ? "#4a2e22" : "#2e221c";
+
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      if (facing < 0) ctx.scale(-1, 1);
+
+      // 腳下陰影
+      ctx.fillStyle = "rgba(35,24,18,0.28)";
+      ctx.fillRect(-14, 1, 28, 6);
+
+      // 雙腿擺動動畫
+      px(ctx, -9 + legSwing * 0.5, -8, 7, 10, "#211611");
+      px(ctx, -8 + legSwing * 0.5, -7, 5, 7, "#2b2f38");
+      px(ctx, 2 - legSwing * 0.5, -8, 7, 10, "#211611");
+      px(ctx, 3 - legSwing * 0.5, -7, 5, 7, "#2b2f38");
+
+      // 身體與風衣
+      px(ctx, -12, -28 + bob, 24, 22, "#211611");
+      px(ctx, -10, -26 + bob, 20, 18, outfit.coat);
+      px(ctx, -10, -14 + bob, 20, 6, outfit.coatDark);
+      px(ctx, -3, -26 + bob, 6, 7, "#faf4ea");
+      px(ctx, -1, -26 + bob, 2, 6, outfit.tie);
+      px(ctx, -10, -16 + bob, 20, 2, outfit.coatDark);
+      px(ctx, -3, -17 + bob, 6, 3, outfit.accent);
+
+      // 公事包
+      px(ctx, 11, -18 + bob, 9, 8, "#211611");
+      px(ctx, 12, -17 + bob, 7, 6, "#6d4c41");
+      px(ctx, 14, -15 + bob, 3, 2, "#e6be6a");
+
+      // 頭部與頭髮
+      px(ctx, -11, -47 + bob, 22, 20, "#211611");
+      px(ctx, -9, -45 + bob, 18, 16, "#f2ccb0");
+      px(ctx, -11, -51 + bob, 22, 8, "#211611");
+      px(ctx, -10, -50 + bob, 20, 6, hairColor);
+      if (outfit.hat) {
+        px(ctx, -14, -49 + bob, 28, 3, "#211611");
+        px(ctx, -10, -56 + bob, 20, 7, outfit.coat);
+        px(ctx, -10, -51 + bob, 20, 2, outfit.accent);
+      }
+      // 眼睛
+      px(ctx, -5, -38 + bob, 3, 4, "#1a1310");
+      px(ctx, 4, -38 + bob, 3, 4, "#1a1310");
+      px(ctx, -4, -38 + bob, 1, 1, "#ffffff");
+      px(ctx, 5, -38 + bob, 1, 1, "#ffffff");
+
+      ctx.restore();
+    }
+
+    function drawWallArtPiece(ctx, x, y, w, h, theme) {
+      px(ctx, x - 4, y - 4, w + 8, h + 8, "#3e2723");
+      px(ctx, x - 2, y - 2, w + 4, h + 4, "#c4923b");
+      if (theme === "scales") {
+        px(ctx, x, y, w, h, "#2c3a47");
+        px(ctx, x + w / 2 - 2, y + 14, 4, h - 26, "#e6be6a");
+        px(ctx, x + 22, y + 24, w - 44, 4, "#e6be6a");
+        px(ctx, x + 24, y + 36, 18, 6, "#d4a64a");
+        px(ctx, x + w - 42, y + 36, 18, 6, "#d4a64a");
+      } else if (theme === "harbor") {
+        px(ctx, x, y, w, h * 0.55, "#f2b880");
+        px(ctx, x, y + h * 0.55, w, h * 0.45, "#457b9d");
+        px(ctx, x + w * 0.65, y + 12, 16, 16, "#fff3b0");
+        px(ctx, x + 16, y + h * 0.48, 22, 10, "#e63946");
+      } else if (theme === "shield") {
+        px(ctx, x, y, w, h, "#e3f0e2");
+        px(ctx, x + w / 2 - 18, y + 12, 36, 36, "#245226");
+        px(ctx, x + w / 2 - 12, y + 18, 24, 24, "#c4923b");
+        px(ctx, x + w / 2 - 4, y + 22, 8, 16, "#faf4ea");
+      } else {
+        // city night
+        px(ctx, x, y, w, h, "#182436");
+        px(ctx, x + 10, y + 26, 22, h - 26, "#293b52");
+        px(ctx, x + 38, y + 14, 26, h - 14, "#324863");
+        px(ctx, x + 70, y + 30, 20, h - 30, "#243447");
+        px(ctx, x + 96, y + 18, 24, h - 18, "#364f6b");
+        px(ctx, x + w - 22, y + 8, 10, 10, "#ffe89e");
+        for (let wy = y + 24; wy < y + h - 8; wy += 10) {
+          px(ctx, x + 44, wy, 4, 4, "#f5d482");
+          px(ctx, x + 52, wy, 4, 4, "#f5d482");
+          px(ctx, x + 102, wy, 4, 4, "#f5d482");
+        }
+      }
+    }
+
+    function drawFurniturePiece(ctx, type, x, y, w, h, options = {}) {
+      ctx.save();
+      ctx.fillStyle = "rgba(35,24,18,0.22)";
+      ctx.fillRect(x + 4, y + h - 3, w, 7);
+
+      if (type === "bookshelf") {
+        px(ctx, x, y, w, h, "#3e2723");
+        px(ctx, x + 4, y + 4, w - 8, h - 8, "#6d4c41");
+        const colors = ["#9e3a32", "#3a6b52", "#3e5c76", "#c4923b", "#7a5b47"];
+        for (let row = 0; row < 4; row++) {
+          const sy = y + 12 + row * 24;
+          px(ctx, x + 6, sy + 16, w - 12, 4, "#3e2723");
+          for (let i = 0; i < 6; i++) {
+            px(ctx, x + 10 + i * 13, sy, 10, 16, colors[(i + row) % colors.length]);
+          }
+        }
+      } else if (type === "blinds") {
+        px(ctx, x - 3, y - 3, w + 6, h + 6, "#3e2723");
+        px(ctx, x, y, w, h, "#87b5d6");
+        px(ctx, x + 12, y + 10, 26, 20, "#fff8dc");
+        ctx.fillStyle = "#ece0ce";
+        for (let ly = y + 6; ly < y + h - 4; ly += 11) {
+          ctx.fillRect(x + 2, ly, w - 4, 4);
+        }
+      } else if (type === "painting") {
+        const artItem = WALL_ART_ITEMS.find(a => a.id === getActiveSlot().equippedWallArt) || WALL_ART_ITEMS[0];
+        drawWallArtPiece(ctx, x, y, w, h, artItem.theme);
+      } else if (type === "cabinet") {
+        px(ctx, x, y, w, h, "#2d3438");
+        px(ctx, x + 4, y + 4, w - 8, h - 8, "#6c7780");
+        for (let i = 0; i < 3; i++) {
+          const dy = y + 10 + i * 32;
+          px(ctx, x + 8, dy, w - 16, 26, "#85929c");
+          px(ctx, x + w / 2 - 10, dy + 10, 20, 4, "#2d3438");
+        }
+      } else if (type === "safe") {
+        px(ctx, x, y, w, h, "#262626");
+        px(ctx, x + 5, y + 5, w - 10, h - 10, "#4f4f4f");
+        px(ctx, x + w / 2 - 10, y + h / 2 - 10, 20, 20, "#c4923b");
+        px(ctx, x + w / 2 - 4, y + h / 2 - 4, 8, 8, "#262626");
+      } else if (type === "computer") {
+        px(ctx, x, y + 28, w, h - 28, "#3e2723");
+        px(ctx, x + 4, y + 32, w - 8, h - 36, "#6d4c41");
+        px(ctx, x + 14, y, 52, 28, "#22262b");
+        px(ctx, x + 18, y + 4, 44, 20, "#6286a3");
+        px(ctx, x + 78, y, 52, 28, "#22262b");
+        px(ctx, x + 82, y + 4, 44, 20, "#6e8e7a");
+        px(ctx, x + 36, y + 28, 8, 6, "#22262b");
+        px(ctx, x + 100, y + 28, 8, 6, "#22262b");
+      } else if (type === "sofa") {
+        px(ctx, x, y, w, h, "#3e2723");
+        px(ctx, x + 5, y + 5, w - 10, 26, "#7a4e38");
+        px(ctx, x + 10, y + 31, w - 20, 35, "#946247");
+        px(ctx, x + w / 2 - 2, y + 31, 4, 35, "#5c3927");
+      } else if (type === "table") {
+        px(ctx, x, y, w, h - 8, "#b6d4db");
+        ctx.strokeStyle = "#3e2723";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, y, w, h - 8);
+        px(ctx, x + 8, y + h - 8, 6, 8, "#3e2723");
+        px(ctx, x + w - 14, y + h - 8, 6, 8, "#3e2723");
+      } else if (type === "trash") {
+        px(ctx, x, y, w, h, "#3a4046");
+        px(ctx, x + 3, y + 4, w - 6, h - 8, "#7a848c");
+        px(ctx, x + 2, y, w - 4, 5, "#525b63");
+      } else if (type === "plant") {
+        px(ctx, x + 12, y + h - 28, w - 24, 28, "#8f5136");
+        px(ctx, x + 8, y + h - 32, w - 16, 6, "#a86446");
+        px(ctx, x + 10, y + 14, w - 20, h - 46, "#3e663f");
+        px(ctx, x + 18, y + 4, w - 36, 20, "#548a55");
+      } else if (type === "lamp") {
+        px(ctx, x + 18, y + 20, 4, h - 30, "#c4923b");
+        px(ctx, x + 10, y + h - 10, 20, 6, "#8c6423");
+        px(ctx, x + 6, y + 4, 28, 18, "#f5d482");
+        px(ctx, x + 10, y + 8, 20, 10, "#fff3c4");
+      } else if (type === "podium") {
+        px(ctx, x + 8, y, w - 16, h - 8, "#5e3f33");
+        px(ctx, x + 4, y, w - 8, 10, "#7d5542");
+        px(ctx, x + 18, y + 18, w - 36, 24, "#f8ebd0");
+        px(ctx, x + w / 2 - 4, y + 24, 8, 12, "#c4923b");
+      }
+
+      if (options.highlight) {
+        ctx.strokeStyle = "#f5c451";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x - 2, y - 2, w + 4, h + 4);
+      }
+      ctx.restore();
+    }
+
+    function drawOfficeRoomBase(ctx, W, H, floorId = "f1") {
+      const wp = WALLPAPER_ITEMS.find(w => w.id === getActiveSlot().equippedWallpaper) || WALLPAPER_ITEMS[0];
+      ctx.fillStyle = wp.wallColor;
+      ctx.fillRect(0, 0, W, 195);
+      // 牆面直條裝飾線
+      ctx.fillStyle = "rgba(62,39,35,0.06)";
+      for (let wx = 0; wx < W; wx += 40) ctx.fillRect(wx, 0, 2, 195);
+      px(ctx, 0, 195, W, 16, wp.trimColor);
+      // 地板色系依樓層區分
+      const floorBase = floorId === "f2" ? "#bfa082" : (floorId === "f3" ? "#d1b89b" : "#caa988");
+      const floorLine = floorId === "f2" ? "rgba(62,39,35,0.12)" : "rgba(62,39,35,0.09)";
+      ctx.fillStyle = floorBase;
+      ctx.fillRect(0, 211, W, H - 211);
+      ctx.fillStyle = floorLine;
+      for (let fy = 235; fy < H; fy += 34) ctx.fillRect(0, fy, W, 2);
+      for (let fx = 0; fx < W; fx += 64) ctx.fillRect(fx, 211, 2, H - 211);
+    }
+
+    const keysDown = new Set();
+    let touchDir = { x: 0, y: 0 };
+    const scenePlayer = { x: 360, y: 360, targetX: null, targetY: null, targetFurniture: null, dragging: false, walkFrame: 0, facing: 1 };
+    const officePlayer = { x: 380, y: 360, targetX: null, targetY: null, dragging: false, walkFrame: 0, facing: 1 };
+    let hoveredFurnId = null;
+
+    window.addEventListener("keydown", e => { const k = e.key.toLowerCase(); if (["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)) keysDown.add(k); });
+    window.addEventListener("keyup", e => keysDown.delete(e.key.toLowerCase()));
+    function setTouchDir(dx, dy) { touchDir = { x: dx, y: dy }; }
+    function clearTouchDir() { touchDir = { x: 0, y: 0 }; }
+
+    function updatePlayerMovement(p, allowInteract) {
+      if (p.dragging) { p.walkFrame++; return; }
+      let dx = touchDir.x, dy = touchDir.y;
+      if (keysDown.has("w") || keysDown.has("arrowup")) dy -= 1;
+      if (keysDown.has("s") || keysDown.has("arrowdown")) dy += 1;
+      if (keysDown.has("a") || keysDown.has("arrowleft")) dx -= 1;
+      if (keysDown.has("d") || keysDown.has("arrowright")) dx += 1;
+      if (dx || dy) {
+        if (dx !== 0) p.facing = dx > 0 ? 1 : -1;
+        const len = Math.hypot(dx, dy);
+        p.x += (dx / len) * MOVE_SPEED;
+        p.y += (dy / len) * MOVE_SPEED;
+        p.walkFrame++;
+      } else if (p.targetX !== null && p.targetY !== null) {
+        const vx = p.targetX - p.x, vy = p.targetY - p.y, d = Math.hypot(vx, vy);
+        if (Math.abs(vx) > 2) p.facing = vx > 0 ? 1 : -1;
+        if (d <= 6) {
+          p.x = p.targetX; p.y = p.targetY; p.targetX = null; p.targetY = null;
+          if (allowInteract && p.targetFurniture) { const f = p.targetFurniture; p.targetFurniture = null; investigateFurniture(f); }
+        } else {
+          p.x += (vx / d) * MOVE_SPEED; p.y += (vy / d) * MOVE_SPEED; p.walkFrame++;
+        }
+      }
+      p.x = Math.max(40, Math.min(760, p.x));
+      p.y = Math.max(225, Math.min(452, p.y));
+    }
+
+    function renderYSortedScene(ctx, items, p) {
+      const list = items.map(it => ({ k: "f", y: it.y + it.h, d: it }));
+      if (p) list.push({ k: "p", y: p.y, d: p });
+      list.sort((a, b) => a.y - b.y);
+      list.forEach(r => {
+        if (r.k === "f") drawFurniturePiece(ctx, r.d.type, r.d.x, r.d.y, r.d.w, r.d.h, { highlight: r.d.highlight });
+        else drawWalkingPlayer(ctx, r.d.x, r.d.y, r.d.walkFrame, r.d.facing || 1);
+      });
+    }
+
+    // 動畫狀態：前導動畫 / 法庭動畫
+    let introSlideIdx = 0;
+    let introAnimTick = 0;
+    let courtAnimTick = 0;
+    let verdictAnimTimer = null;
+
+    function renderIntroAnimCanvas() {
+      const cv = document.getElementById("introAnimCanvas");
+      if (!cv || !currentCase) return;
+      const ctx = cv.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+
+      // 背景辦公室
+      drawOfficeRoomBase(ctx, cv.width, cv.height, "f1");
+      drawFurniturePiece(ctx, "bookshelf", 40, 95, 86, 100);
+      drawFurniturePiece(ctx, "blinds", 300, 46, 180, 96);
+      drawFurniturePiece(ctx, "painting", 580, 62, 130, 80);
+
+      const slide = currentCase.introSlides[introSlideIdx] || currentCase.introSlides[0];
+      const bobA = Math.sin(introAnimTick * 0.08) * 3;
+      const bobB = Math.cos(introAnimTick * 0.08) * 3;
+
+      // 左側角色
+      const tempA = document.createElement("canvas");
+      tempA.width = 48; tempA.height = 48;
+      renderPixelPortrait(tempA, slide.actorA || "player");
+      ctx.drawImage(tempA, 150, 130 + bobA, 150, 150);
+
+      // 右側角色
+      const tempB = document.createElement("canvas");
+      tempB.width = 48; tempB.height = 48;
+      renderPixelPortrait(tempB, slide.actorB || currentCase.witness.model);
+      ctx.drawImage(tempB, 500, 130 + bobB, 150, 150);
+
+      // 對話指示標
+      ctx.fillStyle = "#faf4ea";
+      ctx.fillRect(365, 110 + bobA * 0.5, 70, 34);
+      ctx.strokeStyle = "#3e2723";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(365, 110 + bobA * 0.5, 70, 34);
+      ctx.fillStyle = "#3e2723";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText("...", 392, 132 + bobA * 0.5);
+    }
+
+    function renderCourtAnimCanvas() {
+      const cv = document.getElementById("courtAnimCanvas");
+      if (!cv || !currentCase) return;
+      const ctx = cv.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+
+      // 法庭木質背景
+      ctx.fillStyle = "#4a3228";
+      ctx.fillRect(0, 0, cv.width, 130);
+      ctx.fillStyle = "#8c6d56";
+      ctx.fillRect(0, 130, cv.width, 60);
+      // 審判台
+      px(ctx, 290, 96, 180, 62, "#3e2723");
+      px(ctx, 296, 102, 168, 50, "#6d4c41");
+      px(ctx, 355, 112, 50, 26, "#c4923b");
+
+      const bob = Math.sin(courtAnimTick * 0.08) * 2;
+      const drawActor = (role, x, y, size) => {
+        const tmp = document.createElement("canvas");
+        tmp.width = 48; tmp.height = 48;
+        renderPixelPortrait(tmp, role);
+        ctx.drawImage(tmp, x, y, size, size);
+      };
+      // 法官、專員、證人
+      drawActor("judge", 334, 16 + bob, 92);
+      drawActor("player", 96, 62 - bob, 104);
+      drawActor(currentCase.witness.model, 560, 62 + bob, 104);
+    }
+
+    function triggerVerdictOverlay(isGuilty) {
+      const overlay = document.getElementById("verdictOverlay");
+      const stamp = document.getElementById("verdictStamp");
+      const caption = document.getElementById("verdictCaption");
+      const fxLayer = document.getElementById("verdictFxLayer");
+      const witnessCv = document.getElementById("verdictWitnessCanvas");
+
+      overlay.classList.remove("hidden", "guilty-bg", "acquit-bg");
+      overlay.classList.add(isGuilty ? "guilty-bg" : "acquit-bg");
+      stamp.className = isGuilty ? "verdict-stamp" : "verdict-stamp acquit-stamp";
+      stamp.textContent = isGuilty ? t("stampArrest") : t("stampAcquit");
+      caption.textContent = isGuilty ? t("arrestSuccessSub") : t("acquitSub");
+      renderPixelPortrait(witnessCv, currentCase.witness.model);
+
+      fxLayer.innerHTML = isGuilty
+        ? `<div class="prison-bars">${'<div class="prison-bar"></div>'.repeat(8)}</div>`
+        : "";
+
+      clearTimeout(verdictAnimTimer);
+      verdictAnimTimer = setTimeout(() => {
+        finishVerdictAnimation();
+      }, 2600);
+    }
+
+    let currentView = "home", currentCase = null, currentPhase = "intro_anim", currentDifficulty = "easy";
+    let collectedClues = [], inventoryItems = [], courtJudgments = {}, selectedLawOptionId = null, selectedCaseCategory = "all";
+    let currentOfficeFloor = "f1", officeEditMode = false, draggingFurnId = null;
+
+    function renderSceneCanvas() {
+      const cv = document.getElementById("sceneCanvas"); if (!cv) return;
+      const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); drawOfficeRoomBase(ctx, cv.width, cv.height, "f1");
+      const items = BASE_FURNITURE_LAYOUT.map(f => {
+        const spot = currentCase?.hotspots?.[f.id];
+        const hasClue = !!(spot && spot.clueId);
+        const found = hasClue && collectedClues.some(c => c.id === spot.clueId);
+        return { ...f, highlight: hoveredFurnId === f.id || ((currentDifficulty === "easy" || store.senMode) && hasClue && !found) };
+      });
+      renderYSortedScene(ctx, items, scenePlayer);
+    }
+
+    function ensureFloorLayout(slot, floorId) {
+      if (!slot.officeFloors[floorId]) {
+        const obj = {};
+        BASE_FURNITURE_LAYOUT.forEach((f, idx) => { obj[f.id] = { x: f.x, y: f.y, placed: floorId === "f1" ? idx < 10 : idx % 2 === 0 }; });
+        slot.officeFloors[floorId] = obj;
+      }
+      return slot.officeFloors[floorId];
+    }
+
+    function switchOfficeFloor(fid) {
+      currentOfficeFloor = fid;
+      ["f1", "f2", "f3"].forEach(id => { const b = document.getElementById("floorBtn-" + id); if (b) b.className = id === fid ? "pixel-btn px-3.5 py-1.5 text-xs" : "pixel-btn-sec px-3.5 py-1.5 text-xs"; });
+      document.getElementById("officeCurrentFloorLabel").textContent = t("currentFloorPrefix") + loc(FLOOR_NAMES[fid]);
+      if (officeEditMode) renderOfficeWarehouse();
+      renderOfficeCanvas();
+    }
+
+    function renderOfficeCanvas() {
+      const cv = document.getElementById("officeCanvas"); if (!cv) return;
+      const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height); drawOfficeRoomBase(ctx, cv.width, cv.height, currentOfficeFloor);
+      const slot = getActiveSlot(), layout = ensureFloorLayout(slot, currentOfficeFloor);
+      const items = [];
+      let cnt = 0;
+      BASE_FURNITURE_LAYOUT.forEach(f => {
+        const cfg = layout[f.id];
+        if (slot.ownedFurniture.includes("furn_" + f.id) && cfg && cfg.placed) { cnt++; items.push({ ...f, x: cfg.x, y: cfg.y, highlight: officeEditMode && draggingFurnId === f.id }); }
+      });
+      document.getElementById("officeFurnitureCount").textContent = `${loc(FLOOR_NAMES[currentOfficeFloor])}・${t("placedPrefix")}${cnt} / ${slot.ownedFurniture.length}`;
+      renderYSortedScene(ctx, items, officeEditMode ? null : officePlayer);
+    }
+
+    function gameLoop() {
+      introAnimTick++;
+      courtAnimTick++;
+      if (currentView === "game" && currentPhase === "intro_anim") {
+        renderIntroAnimCanvas();
+      } else if (currentView === "game" && currentPhase === "court") {
+        renderCourtAnimCanvas();
+      } else if (currentView === "game" && currentPhase === "scene") {
+        updatePlayerMovement(scenePlayer, true);
+        renderSceneCanvas();
+      } else if (currentView === "office") {
+        updatePlayerMovement(officePlayer, false);
+        renderOfficeCanvas();
+      }
+      requestAnimationFrame(gameLoop);
+    }
+
+    function getCanvasCoords(cv, evt) { const r = cv.getBoundingClientRect(); return { x: ((evt.clientX - r.left) / r.width) * cv.width, y: ((evt.clientY - r.top) / r.height) * cv.height }; }
+    function setupCanvasEvents() {
+      const sc = document.getElementById("sceneCanvas");
+      if (sc) {
+        sc.addEventListener("pointerdown", e => {
+          const p = getCanvasCoords(sc, e);
+          const hit = BASE_FURNITURE_LAYOUT.find(f => p.x >= f.x && p.x <= f.x + f.w && p.y >= f.y && p.y <= f.y + f.h);
+          if (hit) { scenePlayer.targetX = hit.x + hit.w / 2; scenePlayer.targetY = Math.min(450, hit.y + hit.h + 10); scenePlayer.targetFurniture = hit.id; }
+          else { scenePlayer.targetX = p.x; scenePlayer.targetY = p.y; scenePlayer.targetFurniture = null; }
+        });
+        sc.addEventListener("mousemove", e => {
+          const p = getCanvasCoords(sc, e);
+          const hit = BASE_FURNITURE_LAYOUT.find(f => p.x >= f.x && p.x <= f.x + f.w && p.y >= f.y && p.y <= f.y + f.h);
+          hoveredFurnId = hit ? hit.id : null;
+          document.getElementById("sceneHoverLabel").textContent = hit ? t("hoverFurnPrefix") + loc(hit.name) : t("hoverDefault");
+        });
+      }
+      const oc = document.getElementById("officeCanvas");
+      if (oc) {
+        oc.addEventListener("pointerdown", e => {
+          const p = getCanvasCoords(oc, e);
+          if (!officeEditMode) { officePlayer.targetX = p.x; officePlayer.targetY = p.y; }
+        });
+      }
+    }
+
+    let clueTimer = null;
+    function openClueDiscoveryModal(badge, src, title, desc) {
+      document.getElementById("clueModalBadge").textContent = badge;
+      document.getElementById("clueModalSource").textContent = src;
+      document.getElementById("clueModalTitle").textContent = title;
+      document.getElementById("clueModalDesc").textContent = desc;
+      const btn = document.getElementById("clueConfirmBtn"), bar = document.getElementById("clueCountdownBar"), lbl = document.getElementById("clueCountdownLabel");
+      btn.disabled = true; btn.textContent = t("clueWaitBtn"); bar.style.width = "0%";
+      document.getElementById("clueDiscoveryModal").classList.remove("hidden");
+      const start = Date.now();
+      clearInterval(clueTimer);
+      clueTimer = setInterval(() => {
+        const el = Date.now() - start, pct = Math.min(100, (el / 3000) * 100);
+        bar.style.width = pct + "%"; lbl.textContent = `${Math.max(0, Math.ceil((3000 - el) / 1000))}s`;
+        if (el >= 3000) { clearInterval(clueTimer); btn.disabled = false; btn.textContent = t("clueConfirmBtn"); }
+      }, 100);
+    }
+    function confirmClueModal() { clearInterval(clueTimer); document.getElementById("clueDiscoveryModal").classList.add("hidden"); }
+
+    function navigate(view) {
+      stopAllSpeech(); currentView = view;
+      ["accounts", "home", "cases", "game", "shop", "office", "achievements"].forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== view));
+      updateTopBar(); syncSenUI();
+      if (view === "accounts") renderAccountsPage();
+      if (view === "home") renderHome();
+      if (view === "cases") renderCasesList();
+      if (view === "shop") renderShop();
+      if (view === "office") { switchOfficeFloor(currentOfficeFloor); renderOfficeCanvas(); }
+      if (view === "achievements") renderAchievementsPage();
+    }
+
+    function updateTopBar() {
+      const slot = getActiveSlot();
+      document.getElementById("navCoins").textContent = slot.coins;
+      document.getElementById("navRep").textContent = slot.reputation;
+      document.getElementById("navRankBadge").textContent = loc(getRankInfo(slot.reputation).current.title);
+      renderPixelPortrait(document.getElementById("navAvatarCanvas"), "player");
+    }
+
+    function renderHome() {
+      const slot = getActiveSlot();
+      document.getElementById("homePlayerName").textContent = slot.playerName;
+      document.getElementById("homeRankTitle").textContent = t("rankPrefix") + loc(getRankInfo(slot.reputation).current.title);
+      document.getElementById("homeOutfitLabel").textContent = loc(getOutfitObj(slot.equippedOutfit).name);
+      document.getElementById("homeCoins").textContent = slot.coins;
+      document.getElementById("homeRep").textContent = slot.reputation;
+      renderPixelPortrait(document.getElementById("homePortraitCanvas"), "player");
+    }
+
+    function renderCasesList() {
+      const cats = [
+        { id: "all", label: t("catAll") }, { id: "engineering", label: t("catEng") },
+        { id: "procurement", label: t("catProc") }, { id: "campus", label: t("catCampus") },
+        { id: "finance", label: t("catFin") }, { id: "prevention", label: t("catPrev") }
+      ];
+      document.getElementById("caseCategoryTabs").innerHTML = cats.map(c => `<button type="button" onclick="selectedCaseCategory='${c.id}';renderCasesList();" class="${selectedCaseCategory === c.id ? "pixel-btn-gold" : "pixel-btn-sec"} px-3 py-1.5 text-xs">${c.label}</button>`).join("");
+      const slot = getActiveSlot(), grid = document.getElementById("casesGrid");
+      const list = selectedCaseCategory === "all" ? CASE_TITLES : CASE_TITLES.filter(c => c.cat === selectedCaseCategory);
+      grid.innerHTML = list.map(seed => {
+        const c = buildCaseObj(seed);
+        const best = slot.history.filter(h => h.caseId === c.id).sort((a, b) => b.score - a.score)[0];
+        return `<div class="pixel-box p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="pixel-pill">${c.code}・${c.catName}</span>
+              <span class="text-xs font-bold">${best ? `${t("bestScore")} ${best.score} ${t("pointsUnit")}` : t("notPlayed")}</span>
+            </div>
+            <h3 class="text-base font-black">${c.title}</h3>
+            <div class="text-xs mt-1" style="color:var(--walnut);">${t("witnessLabel")}${c.witness.name}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2" style="border-top:2px solid #cbb7a2;">
+            <span class="text-xs font-black" style="color:#b07f2b;">🪙 ${c.rewardCoins} ｜ ⭐ ${c.rewardRep}</span>
+            <button type="button" onclick="startCase('${c.id}')" class="pixel-btn px-4 py-1.5 text-xs">${t("startInvestigate")}</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function startCase(caseId) {
+      const seed = CASE_TITLES.find(x => x.id === caseId); if (!seed) return;
+      currentCase = buildCaseObj(seed); collectedClues = []; inventoryItems = []; courtJudgments = {}; selectedLawOptionId = null; currentDifficulty = "easy";
+      scenePlayer.x = 360; scenePlayer.y = 360; scenePlayer.targetX = null; scenePlayer.targetY = null;
+      document.getElementById("gameCaseCode").textContent = `${currentCase.code}・${currentCase.catName}`;
+      document.getElementById("gameCaseTitle").textContent = currentCase.title;
+      navigate("game"); setGamePhase("intro_anim");
+    }
+
+    function setGamePhase(phase) {
+      stopAllSpeech(); currentPhase = phase;
+      ["intro_anim", "brief", "scene", "interrogate", "court", "result"].forEach(p => document.getElementById("phase-" + p).classList.toggle("hidden", p !== phase));
+      document.querySelectorAll("#phaseStepper [data-step]").forEach(el => el.className = el.getAttribute("data-step") === phase ? "p-1.5 pixel-btn text-xs" : "p-1.5 pixel-box-warm text-xs");
+      if (phase === "intro_anim") {
+        introSlideIdx = 0;
+        document.getElementById("introAnimTitle").textContent = currentCase.title;
+        updateIntroSlideUI();
+        renderIntroAnimCanvas();
+        unlockBadge("prevention_master");
+      } else if (phase === "brief") {
+        document.getElementById("briefHeadline").textContent = currentCase.briefHeadline;
+        document.getElementById("briefSummary").textContent = currentCase.briefSummary;
+        document.getElementById("briefPreventionBox").textContent = currentCase.preventionNote;
+        renderPixelPortrait(document.getElementById("briefWitnessCanvas"), currentCase.witness.model);
+      } else if (phase === "scene") {
+        updateSceneUI();
+        renderSceneCanvas();
+      } else if (phase === "interrogate") {
+        renderInterrogatePhase();
+      } else if (phase === "court") {
+        renderCourtPhase();
+      }
+      updateSenMicroGoal();
+    }
+
+    function updateIntroSlideUI() {
+      if (!currentCase) return;
+      const total = currentCase.introSlides.length;
+      const s = currentCase.introSlides[introSlideIdx] || currentCase.introSlides[0];
+      document.getElementById("introSlideCounter").textContent = `${t("slideCounter")} ${introSlideIdx + 1} / ${total}`;
+      document.getElementById("introCaptionSpeaker").textContent = s.speaker;
+      document.getElementById("introCaptionText").textContent = s.text;
+      const nextBtn = document.getElementById("introNextBtn");
+      if (nextBtn) {
+        nextBtn.textContent = introSlideIdx < total - 1 ? t("nextSlide") : t("goToBrief");
+      }
+    }
+
+    function nextIntroSlide() {
+      if (!currentCase) return;
+      if (introSlideIdx < currentCase.introSlides.length - 1) {
+        introSlideIdx++;
+        updateIntroSlideUI();
+        renderIntroAnimCanvas();
+      } else {
+        setGamePhase("brief");
+      }
+    }
+
+    function skipIntroAnimToBrief() { setGamePhase("brief"); }
+    function selectDifficulty(mode) {
+      currentDifficulty = mode;
+      document.getElementById("diffEasyBtn").className = mode === "easy" ? "pixel-btn-gold p-3.5 text-left" : "pixel-btn-sec p-3.5 text-left";
+      document.getElementById("diffHardBtn").className = mode === "hard" ? "pixel-btn-gold p-3.5 text-left" : "pixel-btn-sec p-3.5 text-left";
+    }
+    function enterSceneFromBrief() { setGamePhase("scene"); }
+
+    function investigateFurniture(furnId) {
+      const f = BASE_FURNITURE_LAYOUT.find(x => x.id === furnId), spot = currentCase.hotspots[furnId];
+      if (!spot) return;
+      if (spot.requireItem && !inventoryItems.includes(spot.requireItem)) {
+        showModal(`🔒 ${loc(f.name)}`, `<p>${spot.lockMsg}</p>`, [{ text: t("okBtn"), cls: "pixel-btn px-4 py-2 text-xs", onClick: closeModal }]); return;
+      }
+      if (spot.clueId && !collectedClues.some(c => c.id === spot.clueId)) {
+        collectedClues.push({ id: spot.clueId, name: spot.name, desc: spot.desc, isKey: spot.isKey, isDecoy: spot.isDecoy, source: loc(f.name) });
+        if (spot.grantsItem) inventoryItems.push(spot.grantsItem);
+        updateSceneUI();
+        openClueDiscoveryModal(spot.isDecoy ? t("clueTagDecoy") : t("clueTagKey"), loc(f.name), spot.name, spot.desc);
+      } else {
+        showModal(`👀 ${loc(f.name)}`, `<p>${spot.desc}</p>`, [{ text: t("closeBtn"), cls: "pixel-btn-sec px-4 py-2 text-xs", onClick: closeModal }]);
+      }
+    }
+
+    function updateSceneUI() {
+      const total = Object.values(currentCase.hotspots).filter(s => s.clueId).length;
+      document.getElementById("clueCountBadge").textContent = collectedClues.length;
+      document.getElementById("sceneProgressText").textContent = `${collectedClues.length} / ${total}`;
+      document.getElementById("sceneClueList").innerHTML = collectedClues.length === 0 ? `<div class="text-xs">${t("noCluesYet")}</div>` : collectedClues.map(c => `<div class="pixel-box-warm p-2 text-xs font-black">${c.name}</div>`).join("");
+      document.getElementById("sceneInventoryList").textContent = inventoryItems.length === 0 ? t("noItemsYet") : inventoryItems.join(", ");
+    }
+
+    function renderInterrogatePhase() {
+      const w = currentCase.witness;
+      document.getElementById("witnessHeaderName").textContent = `${w.name} (${w.role})`;
+      document.getElementById("witnessVoiceBadge").textContent = w.voiceDesc;
+      document.getElementById("dialogueSpeakerLabel").textContent = w.name;
+      renderPixelPortrait(document.getElementById("interrogateWitnessCanvas"), w.model);
+      document.getElementById("questionButtons").innerHTML = currentCase.questions.map(q => `<button type="button" onclick="askQuestion('${q.id}')" class="pixel-btn-sec p-3 text-left text-xs"><div class="font-black">❓ ${q.label}</div><div class="mt-1">${q.hint}</div></button>`).join("");
+      document.getElementById("dialogueText").textContent = currentCase.briefSummary;
+    }
+
+    function askQuestion(qid) {
+      const q = currentCase.questions.find(x => x.id === qid); if (!q) return;
+      const ok = !q.requireClue || collectedClues.some(c => c.id === q.requireClue);
+      const reply = ok ? q.text : q.lockedText;
+      document.getElementById("dialogueText").textContent = reply;
+      speakWitnessLine(reply, currentCase.witness.gender);
+    }
+
+    function enterCourtPhase() { setGamePhase("court"); }
+    function renderCourtPhase() {
+      document.getElementById("courtEvidenceJudgments").innerHTML = currentCase.courtChecks.map(chk => `
+        <div class="pixel-box-warm p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold">${chk.label}</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="courtJudgments['${chk.id}']=true;renderCourtPhase();" class="${courtJudgments[chk.id] === true ? "pixel-btn-gold" : "pixel-btn-sec"} px-3 py-1 text-xs">${t("validEvidenceBtn")}</button>
+            <button type="button" onclick="courtJudgments['${chk.id}']=false;renderCourtPhase();" class="${courtJudgments[chk.id] === false ? "pixel-btn" : "pixel-btn-sec"} px-3 py-1 text-xs">${t("invalidEvidenceBtn")}</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("courtLawOptions").innerHTML = currentCase.lawOptions.map(opt => `
+        <label class="pixel-box-warm p-3 flex items-center gap-2 text-xs font-bold" style="cursor:pointer;">
+          <input type="radio" name="law" ${selectedLawOptionId === opt.id ? "checked" : ""} onchange="selectedLawOptionId='${opt.id}';renderCourtPhase();" />
+          <span>${opt.label}</span>
+        </label>
+      `).join("");
+    }
+
+    function handleCourtVerdictSubmit() {
+      if (!selectedLawOptionId) { showModal(t("courtStep2"), `<p>${t("courtJudgeSpeech")}</p>`, [{ text: t("okBtn"), cls: "pixel-btn px-4 py-2 text-xs", onClick: closeModal }]); return; }
+      const chosen = currentCase.lawOptions.find(o => o.id === selectedLawOptionId) || currentCase.lawOptions[0];
+      const ok = !!chosen.isCorrect;
+      const score = ok ? 90 : 50;
+      const slot = getActiveSlot();
+      slot.coins += currentCase.rewardCoins; slot.reputation += currentCase.rewardRep;
+      slot.history.unshift({ caseId: currentCase.id, code: currentCase.code, title: currentCase.title, score, coinsEarned: currentCase.rewardCoins, repEarned: currentCase.rewardRep });
+      unlockBadge("first_case"); persistStore();
+      document.getElementById("resultTitle").textContent = ok ? t("arrestSuccessTitle") : t("acquitTitle");
+      document.getElementById("resultSubtitle").textContent = ok ? t("arrestSuccessSub") : t("acquitSub");
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resConclusionScore").textContent = ok ? "50/50" : "20/50";
+      document.getElementById("resKeyScore").textContent = "30/30";
+      document.getElementById("resClueScore").textContent = "10/20";
+      document.getElementById("resRewardBanner").textContent = `+🪙 ${currentCase.rewardCoins} ｜ +⭐ ${currentCase.rewardRep}`;
+      document.getElementById("resultLawArticle").textContent = chosen.article;
+      document.getElementById("resultLawReason").textContent = chosen.reason;
+      document.getElementById("knowledgeBody").textContent = currentCase.knowledge.body;
+      document.getElementById("knowledgeTakeaway").textContent = currentCase.knowledge.takeaway;
+      setGamePhase("result");
+      triggerVerdictOverlay(ok);
+    }
+
+    function finishVerdictAnimation() {
+      clearTimeout(verdictAnimTimer);
+      document.getElementById("verdictOverlay").classList.add("hidden");
+    }
+
+    function finishVerdictAnimation() { document.getElementById("verdictOverlay").classList.add("hidden"); }
+
+    let profileDraftGender = "male";
+    function renderAccountsPage() {
+      const slot = getActiveSlot();
+      profileDraftGender = slot.gender || "male";
+      document.getElementById("profileNameInput").value = slot.playerName;
+      document.getElementById("profileDisplayName").textContent = slot.playerName;
+      document.getElementById("profileDisplayRank").textContent = loc(getRankInfo(slot.reputation).current.title);
+      document.getElementById("profileStatCoins").textContent = slot.coins;
+      document.getElementById("profileStatRep").textContent = slot.reputation;
+      document.getElementById("profileStatBadges").textContent = `${slot.unlockedBadges.length}/${BADGES.length}`;
+      renderPixelPortrait(document.getElementById("profilePortraitCanvas"), "player", { gender: profileDraftGender });
+      const ok = canCustomizePortrait(slot);
+      document.getElementById("customPortraitLockBadge").textContent = ok ? t("customPortraitUnlocked") : t("customPortraitLocked");
+      const maleBtn = document.getElementById("profileMaleBtn");
+      const femaleBtn = document.getElementById("profileFemaleBtn");
+      if (maleBtn) maleBtn.className = profileDraftGender === "male" ? "pixel-btn-gold py-2 text-sm" : "pixel-btn-sec py-2 text-sm";
+      if (femaleBtn) femaleBtn.className = profileDraftGender === "female" ? "pixel-btn-gold py-2 text-sm" : "pixel-btn-sec py-2 text-sm";
+      const opts = getGenderPortraitOptions(profileDraftGender);
+      document.getElementById("hairStyleButtons").innerHTML = opts.hairs.map(h => `<button type="button" ${!ok ? "disabled" : ""} onclick="getActiveSlot().customPortrait.hair='${h.id}';persistStore();renderAccountsPage();" class="${slot.customPortrait.hair === h.id ? "pixel-btn-gold" : "pixel-btn-sec"} py-1.5 text-xs">${loc(h.name)}</button>`).join("");
+      document.getElementById("expressionButtons").innerHTML = opts.exprs.map(ex => `<button type="button" ${!ok ? "disabled" : ""} onclick="getActiveSlot().customPortrait.expression='${ex.id}';persistStore();renderAccountsPage();" class="${slot.customPortrait.expression === ex.id ? "pixel-btn-gold" : "pixel-btn-sec"} py-1.5 text-xs">${loc(ex.name)}</button>`).join("");
+      document.getElementById("poseButtons").innerHTML = opts.poses.map(po => `<button type="button" ${!ok ? "disabled" : ""} onclick="getActiveSlot().customPortrait.pose='${po.id}';persistStore();renderAccountsPage();" class="${slot.customPortrait.pose === po.id ? "pixel-btn-gold" : "pixel-btn-sec"} py-1.5 text-xs">${loc(po.name)}</button>`).join("");
+      document.getElementById("slotListContainer").innerHTML = store.slots.map(s => `<div class="pixel-box-warm p-3 flex items-center justify-between gap-2 text-xs">
+        <span class="font-black">${s.playerName} ${s.slotId === store.activeSlotId ? t("slotInUse") : ""}</span>
+        <div class="flex items-center gap-1.5">
+          ${s.slotId !== store.activeSlotId ? `<button type="button" onclick="store.activeSlotId='${s.slotId}';persistStore();renderAccountsPage();" class="pixel-btn px-3 py-1 text-xs">${t("btnSwitch")}</button>` : ""}
+          ${store.slots.length > 1 ? `<button type="button" onclick="deleteSlotAccount('${s.slotId}')" class="pixel-btn-sec px-3 py-1 text-xs" style="background:#f7dfdc;color:#7a261e;">${t("btnDelete")}</button>` : ""}
+        </div>
+      </div>`).join("");
+    }
+    function deleteSlotAccount(slotId) {
+      if (store.slots.length <= 1) return;
+      const target = store.slots.find(s => s.slotId === slotId);
+      if (!target) return;
+      showModal(t("btnDelete"), `<p>${t("btnDelete")} 「${target.playerName}」?</p>`, [
+        { text: t("cancelBtn"), cls: "pixel-btn-sec px-4 py-2 text-xs", onClick: closeModal },
+        { text: t("btnDelete"), cls: "pixel-btn px-4 py-2 text-xs", onClick: () => {
+          store.slots = store.slots.filter(s => s.slotId !== slotId);
+          if (store.activeSlotId === slotId && store.slots.length > 0) {
+            store.activeSlotId = store.slots[0].slotId;
+          }
+          persistStore();
+          closeModal();
+          renderAccountsPage();
+        }}
+      ]);
+    }
+    function setProfileDraftGender(g) {
+      profileDraftGender = g;
+      const slot = getActiveSlot();
+      slot.gender = g;
+      const opts = getGenderPortraitOptions(g);
+      if (!opts.hairs.some(h => h.id === slot.customPortrait.hair)) {
+        slot.customPortrait.hair = opts.hairs[0].id;
+      }
+      persistStore();
+      renderAccountsPage();
+    }
+    function saveProfileChanges() { const n = document.getElementById("profileNameInput").value.trim(); if (n) { getActiveSlot().playerName = n; getActiveSlot().gender = profileDraftGender; persistStore(); renderAccountsPage(); } }
+    function createNewSlotAccount() { const id = "slot_" + Date.now(); store.slots.push(makeDefaultSlot(id, document.getElementById("profileNameInput").value.trim() || t("defaultPlayerName"), profileDraftGender)); store.activeSlotId = id; persistStore(); renderAccountsPage(); }
+
+    let currentShopTab = "outfits";
+    let shopPreviewId = null;
+
+    function switchShopTab(tab) {
+      currentShopTab = tab;
+      shopPreviewId = null;
+      ["Outfits", "WallArt", "Wallpaper", "Furniture"].forEach(k => {
+        const key = k.toLowerCase();
+        const btn = document.getElementById("shopTab" + k);
+        if (btn) btn.className = key === tab ? "pixel-btn px-3.5 py-2 text-xs" : "pixel-btn-sec px-3.5 py-2 text-xs";
+      });
+      renderShop();
+    }
+
+    function selectShopPreview(id) {
+      shopPreviewId = id;
+      renderShop();
+    }
+
+    function renderShop() {
+      const slot = getActiveSlot();
+      document.getElementById("shopCoins").textContent = slot.coins;
+      const grid = document.getElementById("shopGrid");
+      const items = currentShopTab === "outfits" ? OUTFIT_ITEMS
+        : currentShopTab === "wallart" ? WALL_ART_ITEMS
+        : currentShopTab === "wallpaper" ? WALLPAPER_ITEMS
+        : FURNITURE_SHOP_ITEMS;
+
+      if (!shopPreviewId || !items.some(i => i.id === shopPreviewId)) {
+        shopPreviewId = currentShopTab === "outfits" ? slot.equippedOutfit
+          : currentShopTab === "wallart" ? slot.equippedWallArt
+          : currentShopTab === "wallpaper" ? slot.equippedWallpaper
+          : items[0].id;
+      }
+
+      const isOwned = (id) => {
+        if (currentShopTab === "outfits") return slot.ownedOutfits.includes(id);
+        if (currentShopTab === "wallart") return slot.ownedWallArt.includes(id);
+        if (currentShopTab === "wallpaper") return slot.ownedWallpaper.includes(id);
+        return slot.ownedFurniture.includes(id);
+      };
+
+      const isEquipped = (id) => {
+        if (currentShopTab === "outfits") return slot.equippedOutfit === id;
+        if (currentShopTab === "wallart") return slot.equippedWallArt === id;
+        if (currentShopTab === "wallpaper") return slot.equippedWallpaper === id;
+        return false;
+      };
+
+      grid.innerHTML = items.map(it => {
+        const owned = isOwned(it.id);
+        const equipped = isEquipped(it.id);
+        const selected = shopPreviewId === it.id;
+
+        let swatchHtml = "";
+        if (currentShopTab === "wallpaper") {
+          swatchHtml = `<div style="width:100%;height:26px;background:${it.wallColor};border:2px solid #3e2723;border-bottom:6px solid ${it.trimColor};margin-bottom:6px;"></div>`;
+        } else if (currentShopTab === "outfits") {
+          swatchHtml = `<div style="width:100%;height:10px;background:${it.coat};border:2px solid #3e2723;border-right:18px solid ${it.accent};margin-bottom:6px;"></div>`;
+        }
+
+        const actionLabel = equipped
+          ? (currentShopTab === "outfits" ? t("btnWearing") : currentShopTab === "wallart" ? t("btnMounted") : t("btnInUse"))
+          : owned
+            ? (currentShopTab === "outfits" ? t("btnWear") : currentShopTab === "wallart" ? t("btnMount") : currentShopTab === "wallpaper" ? t("btnApply") : t("btnOwned"))
+            : `${t("btnBuy")} (🪙${it.price})`;
+
+        const btnDisabled = (currentShopTab === "furniture" && owned) || equipped;
+
+        return `<div class="pixel-box p-4 flex flex-col justify-between gap-2" style="cursor:pointer;${selected ? "outline:3px solid #c4923b;background:#f8ebd0;" : ""}" onclick="selectShopPreview('${it.id}')">
+          <div>
+            ${swatchHtml}
+            <div class="text-sm font-black">${loc(it.name)}</div>
+            <div class="text-xs mt-1" style="color:var(--ink-muted);">${loc(it.desc)}</div>
+            <div class="text-xs font-bold mt-1" style="color:#b07f2b;">${it.price === 0 ? t("freeItem") : `🪙 ${it.price}`}</div>
+          </div>
+          <div class="flex gap-2 mt-2">
+            <button type="button" onclick="event.stopPropagation();selectShopPreview('${it.id}')" class="pixel-btn-sec px-2.5 py-1.5 text-xs">${t("btnTryOn")}</button>
+            <button type="button" ${btnDisabled ? "disabled" : ""} onclick="event.stopPropagation();buyOrEquipShopItem('${currentShopTab}','${it.id}',${it.price})" class="${owned && !equipped ? "pixel-btn" : "pixel-btn-gold"} flex-1 py-1.5 text-xs">${actionLabel}</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      renderShopPreviewPanel(items.find(i => i.id === shopPreviewId) || items[0]);
+    }
+
+    function renderShopPreviewPanel(item) {
+      const panel = document.getElementById("shopPreviewPanel");
+      if (!panel || !item) return;
+
+      const cw = currentShopTab === "outfits" ? 48 : 200;
+      const ch = currentShopTab === "outfits" ? 48 : 140;
+      const canvasStyle = currentShopTab === "outfits"
+        ? "width:160px;height:160px;"
+        : "width:100%;max-width:220px;height:auto;";
+
+      panel.innerHTML = `
+        <div class="text-xs font-black pixel-pill mx-auto">${t("btnTryOn")}</div>
+        <div class="text-base font-black">${loc(item.name)}</div>
+        <div class="mx-auto flex items-center justify-center p-2" style="background:#e6dacb;border:3px solid #3e2723;min-height:176px;">
+          <canvas id="shopPreviewCanvas" width="${cw}" height="${ch}" class="pixelated" style="${canvasStyle}"></canvas>
+        </div>
+        <p class="text-xs leading-relaxed" style="color:var(--ink-muted);">${loc(item.desc)}</p>
+        <div class="text-sm font-black" style="color:#b07f2b;">${item.price === 0 ? t("freeItem") : `🪙 ${item.price}`}</div>
+      `;
+
+      const cv = document.getElementById("shopPreviewCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+
+      if (currentShopTab === "outfits") {
+        renderPixelPortrait(cv, "player", { outfitId: item.id });
+      } else if (currentShopTab === "wallart") {
+        ctx.fillStyle = "#dfd1bf";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        drawWallArtPiece(ctx, 25, 22, 150, 96, item.theme);
+      } else if (currentShopTab === "wallpaper") {
+        ctx.fillStyle = item.wallColor;
+        ctx.fillRect(0, 0, cv.width, 96);
+        ctx.fillStyle = "rgba(62,39,35,0.08)";
+        for (let wx = 0; wx < cv.width; wx += 28) ctx.fillRect(wx, 0, 2, 96);
+        px(ctx, 0, 96, cv.width, 12, item.trimColor);
+        ctx.fillStyle = "#caa988";
+        ctx.fillRect(0, 108, cv.width, 32);
+        px(ctx, 68, 22, 64, 48, "#3e2723");
+        px(ctx, 72, 26, 56, 40, "#87b5d6");
+      } else if (currentShopTab === "furniture") {
+        ctx.fillStyle = "#caa988";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        const base = BASE_FURNITURE_LAYOUT.find(f => f.type === item.type);
+        const fw = base ? Math.min(130, base.w) : 90;
+        const fh = base ? Math.min(100, base.h) : 80;
+        drawFurniturePiece(ctx, item.type, (cv.width - fw) / 2, (cv.height - fh) / 2, fw, fh);
+      }
+    }
+
+    function buyOrEquipShopItem(tab, id, price) {
+      const slot = getActiveSlot();
+      const ownedList = tab === "outfits" ? slot.ownedOutfits
+        : tab === "wallart" ? slot.ownedWallArt
+        : tab === "wallpaper" ? slot.ownedWallpaper
+        : slot.ownedFurniture;
+
+      if (!ownedList.includes(id)) {
+        if (slot.coins < price) {
+          showCenterBanner(t("balanceLabel") + "不足", 1600);
+          return;
+        }
+        slot.coins -= price;
+        ownedList.push(id);
+        unlockBadge("decorator");
+      }
+
+      if (tab === "outfits") slot.equippedOutfit = id;
+      else if (tab === "wallart") slot.equippedWallArt = id;
+      else if (tab === "wallpaper") slot.equippedWallpaper = id;
+
+      persistStore();
+      renderShop();
+      populateWallpaperSelect();
+    }
+    function buyShopItem(tab, id, price) {
+      const slot = getActiveSlot(); if (slot.coins < price) return;
+      slot.coins -= price; unlockBadge("decorator");
+      if (tab === "outfits") { if (!slot.ownedOutfits.includes(id)) slot.ownedOutfits.push(id); slot.equippedOutfit = id; }
+      else if (tab === "wallart") { if (!slot.ownedWallArt.includes(id)) slot.ownedWallArt.push(id); slot.equippedWallArt = id; }
+      else if (tab === "wallpaper") { if (!slot.ownedWallpaper.includes(id)) slot.ownedWallpaper.push(id); slot.equippedWallpaper = id; }
+      else { if (!slot.ownedFurniture.includes(id)) slot.ownedFurniture.push(id); }
+      persistStore(); renderShop(); populateWallpaperSelect();
+    }
+
+    function populateWallpaperSelect() {
+      const slot = getActiveSlot(), sel = document.getElementById("officeWallpaperSelect"); if (!sel) return;
+      sel.innerHTML = slot.ownedWallpaper.map(id => { const w = WALLPAPER_ITEMS.find(x => x.id === id); return w ? `<option value="${w.id}" ${slot.equippedWallpaper === w.id ? "selected" : ""}>${loc(w.name)}</option>` : ""; }).join("");
+    }
+    function changeWallpaperFromSelect(val) { getActiveSlot().equippedWallpaper = val; persistStore(); renderOfficeCanvas(); }
+    function toggleOfficeEditMode() { officeEditMode = !officeEditMode; document.getElementById("officeEditToggleBtn").textContent = officeEditMode ? t("officeDoneBtn") : t("officeEditBtn"); document.getElementById("officeEditBanner").classList.toggle("hidden", !officeEditMode); document.getElementById("officeWarehousePanel").classList.toggle("hidden", !officeEditMode); if (officeEditMode) renderOfficeWarehouse(); renderOfficeCanvas(); }
+    function renderOfficeWarehouse() {
+      const slot = getActiveSlot(), layout = ensureFloorLayout(slot, currentOfficeFloor);
+      document.getElementById("officeWarehouseGrid").innerHTML = slot.ownedFurniture.map(sid => {
+        const fid = sid.replace("furn_", ""), base = BASE_FURNITURE_LAYOUT.find(f => f.id === fid); if (!base) return "";
+        const placed = !!(layout[fid] && layout[fid].placed);
+        return `<div class="pixel-box-warm p-2 text-center text-xs"><div class="font-black mb-1">${loc(base.name)}</div><button type="button" onclick="getActiveSlot().officeFloors['${currentOfficeFloor}']['${fid}'].placed=${!placed};persistStore();renderOfficeWarehouse();renderOfficeCanvas();" class="${placed ? "pixel-btn-sec" : "pixel-btn"} w-full py-1 text-xs">${placed ? t("storeInWarehouse") : t("placeInRoom")}</button></div>`;
+      }).join("");
+    }
+    function resetOfficeLayout() { getActiveSlot().officeFloors[currentOfficeFloor] = null; ensureFloorLayout(getActiveSlot(), currentOfficeFloor); persistStore(); renderOfficeWarehouse(); renderOfficeCanvas(); }
+
+    function renderAchievementsPage() {
+      const slot = getActiveSlot(), rank = getRankInfo(slot.reputation);
+      document.getElementById("achCurrentRankTitle").textContent = `${rank.current.icon} ${loc(rank.current.title)}`;
+      document.getElementById("ranksGrid6").innerHTML = RANKS.map(r => `<div class="pixel-box-warm p-2.5 text-xs"><div class="font-black">${r.icon} ${loc(r.title)}</div><div>${r.minRep}+</div></div>`).join("");
+      document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
+        const got = slot.unlockedBadges.includes(b.id);
+        return `<div class="pixel-box-warm p-3 flex items-start gap-2" style="opacity:${got ? "1" : "0.65"};"><span class="text-xl">${b.icon}</span><div><div class="text-sm font-black">${loc(b.name)} ${got ? t("unlockedTag") : t("lockedTag")}</div><div class="text-xs">${loc(b.desc)}</div></div></div>`;
+      }).join("");
+      document.getElementById("historyList").innerHTML = slot.history.length === 0 ? `<div class="text-xs">${t("noHistoryYet")}</div>` : slot.history.map(h => `<div class="pixel-box-warm p-2.5 text-xs flex justify-between"><span>${h.code} ${h.title}</span><span>${h.score} ${t("pointsUnit")}</span></div>`).join("");
+    }
+
+    function resetAllDataPrompt() {
+      showModal(t("clearSaveBtn"), `<p>${t("clearSaveBtn")}?</p>`, [
+        { text: t("cancelBtn"), cls: "pixel-btn-sec px-4 py-2 text-xs", onClick: closeModal },
+        { text: t("okBtn"), cls: "pixel-btn px-4 py-2 text-xs", onClick: () => { const idx = store.slots.findIndex(s => s.slotId === store.activeSlotId); store.slots[idx] = makeDefaultSlot(store.activeSlotId, t("defaultPlayerName"), "male"); persistStore(); closeModal(); renderAchievementsPage(); renderHome(); } }
+      ]);
+    }
+
+    function openEvidenceModal() {
+      document.getElementById("evidenceModalList").innerHTML = collectedClues.length === 0 ? `<div class="text-xs">${t("emptyBag")}</div>` : collectedClues.map(c => `<div class="pixel-box-warm p-3 text-xs"><div class="font-black">${c.name}</div><p class="mt-1">${c.desc}</p></div>`).join("");
+      document.getElementById("evidenceModal").classList.remove("hidden");
+    }
+    function closeEvidenceModal() { document.getElementById("evidenceModal").classList.add("hidden"); }
+    function confirmExitCase() {
+      showModal(t("exitCase"), `<p>${t("exitCase")}?</p>`, [
+        { text: t("cancelBtn"), cls: "pixel-btn-sec px-4 py-2 text-xs", onClick: closeModal },
+        { text: t("backHome"), cls: "pixel-btn px-4 py-2 text-xs", onClick: () => { closeModal(); navigate("home"); } }
+      ]);
+    }
+    function showModal(title, bodyHtml, buttons) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const box = document.getElementById("modalButtons"); box.innerHTML = "";
+      (buttons || []).forEach(b => { const el = document.createElement("button"); el.type = "button"; el.className = b.cls; el.textContent = b.text; el.onclick = b.onClick; box.appendChild(el); });
+      document.getElementById("modalOverlay").classList.remove("hidden");
+    }
+    function closeModal() { document.getElementById("modalOverlay").classList.add("hidden"); }
+    function openSettingsModal() {
+      const voiceHtml = VOICE_PACKS.map(v => `<button type="button" onclick="selectVoicePack('${v.id}');openSettingsModal();" class="${store.voicePackId === v.id ? "pixel-btn-gold" : "pixel-btn-sec"} px-3 py-1.5 text-xs text-left w-full">${loc(v.name)}</button>`).join("");
+      showModal(t("settingsTitle"), `<div class="space-y-3 text-xs">
+        <div><div class="font-black mb-1">${t("settingsLang")}</div><div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="applyLanguage('zh-Hant');openSettingsModal();" class="${store.language === "zh-Hant" ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">繁體中文</button>
+          <button type="button" onclick="applyLanguage('zh-Hans');openSettingsModal();" class="${store.language === "zh-Hans" ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">简体中文</button>
+          <button type="button" onclick="applyLanguage('en');openSettingsModal();" class="${store.language === "en" ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">English</button>
+          <button type="button" onclick="applyLanguage('pt');openSettingsModal();" class="${store.language === "pt" ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">Português</button>
+        </div></div>
+        <div><div class="font-black mb-1">${t("settingsVoice")}</div><div class="space-y-1.5">${voiceHtml}</div></div>
+        <div><div class="font-black mb-1">${t("settingsFont")}</div><div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="applyFontScale(1);openSettingsModal();" class="${store.fontScale === 1 ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">${t("fontNormal")}</button>
+          <button type="button" onclick="applyFontScale(1.15);openSettingsModal();" class="${store.fontScale === 1.15 ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">${t("fontLarge")}</button>
+          <button type="button" onclick="applyFontScale(1.3);openSettingsModal();" class="${store.fontScale === 1.3 ? "pixel-btn-gold" : "pixel-btn-sec"} py-2">${t("fontXLarge")}</button>
+        </div></div>
+      </div>`, [{ text: t("doneBtn"), cls: "pixel-btn px-5 py-2 text-xs", onClick: closeModal }]);
+    }
+
+    let bannerTimer = null;
+    function showCenterBanner(msg, ms = 1800) {
+      const box = document.getElementById("centerBanner"), txt = document.getElementById("centerBannerText");
+      if (!box || !txt) return; txt.textContent = msg; box.classList.add("show");
+      clearTimeout(bannerTimer); bannerTimer = setTimeout(() => box.classList.remove("show"), ms);
+    }
+
+    (function init() {
+      document.documentElement.style.setProperty("--font-scale", String(store.fontScale || 1));
+      setupCanvasEvents();
+      applyLanguage(store.language || "zh-Hant");
+      requestAnimationFrame(gameLoop);
+    })();
+  </script>
+</body>
+</html>
